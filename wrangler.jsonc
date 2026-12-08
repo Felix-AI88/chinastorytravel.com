@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets) deploy config for the static export in ./out.
+// Workers Builds runs `npx wrangler deploy`, which runs build.command first.
+{
+  "name": "chinastroytravel-com",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
