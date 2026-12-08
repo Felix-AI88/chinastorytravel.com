@@ -8,7 +8,6 @@ import { DemoPriceNotice } from "@/components/site/DemoPriceNotice";
 import { JsonLd } from "@/components/site/JsonLd";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export const metadata = pageMeta({
   title: "China Tour Packages 2027 — Private & Customized China Tours",

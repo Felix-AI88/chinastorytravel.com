@@ -1,27 +1,29 @@
 "use client";
 import { useState } from "react";
-import { Honeypot, postJson, useFormGuard } from "./useFormGuard";
+import { Honeypot } from "./useFormGuard";
+import { honeypotValue, sendInquiry } from "@/lib/submit";
 
 export function ReviewForm() {
-  const { guard } = useFormGuard();
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [err, setErr] = useState<string | null>(null);
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setState("busy");
-    const { ok, data } = await postJson("/api/reviews", { ...Object.fromEntries(fd), rating: Number(fd.get("rating")), ...guard() });
-    if (!ok) {
+    const fields = Object.fromEntries(fd) as Record<string, string>;
+    delete fields.company_website;
+    const res = await sendInquiry("Traveler review", fields, { honeypot: honeypotValue() });
+    if (!res.ok) {
       setState("idle");
-      return setErr(data.error ?? "Something went wrong.");
+      return setErr(res.error);
     }
     setState("done");
   }
-  if (state === "done") return <p className="border border-line bg-white p-6">Thank you! Your review has been received and will appear after a quick check that it relates to a real trip.</p>;
+  if (state === "done") return <p className="border border-line bg-white p-6">Thank you! If your email app opened, please press Send. We publish reviews after checking that they relate to a real trip.</p>;
   return (
     <form onSubmit={onSubmit} className="relative grid max-w-2xl gap-4 sm:grid-cols-2">
       <Honeypot />
-      <label><span className="label">Booking reference *</span><input name="bookingRef" required className="field" placeholder="CST-B-XXXXXX" maxLength={20} /></label>
+      <label><span className="label">Booking reference *</span><input name="bookingRef" required className="field" placeholder="CST-XXXXXX" maxLength={20} /></label>
       <label><span className="label">Email used for booking *</span><input name="email" type="email" required className="field" maxLength={200} /></label>
       <label><span className="label">Name to display *</span><input name="customerName" required className="field" placeholder="e.g. Sarah K." maxLength={60} /></label>
       <label><span className="label">Where are you from?</span><input name="location" className="field" placeholder="e.g. Denver, CO" maxLength={60} /></label>

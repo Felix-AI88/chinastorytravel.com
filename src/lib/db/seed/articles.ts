@@ -380,11 +380,11 @@ Beijing → Xi'an → Chengdu → Guilin/Yangshuo → Hangzhou → Shanghai. Thi
 ].map((a) => ({ ...a, lastReviewedAt: REVIEWED }));
 
 export const faqSeeds = [
-  { category: "Booking", question: "How does booking work?", answer: "Choose a tour or tell us what you'd like. An advisor confirms the itinerary and final price in US dollars, then you pay a deposit online to secure your trip. The balance is due before departure.", showOnHome: true, sort: 1 },
+  { category: "Booking", question: "How does booking work?", answer: "Choose a tour or tell us what you'd like. An advisor confirms the itinerary and final price in US dollars, then you pay a deposit to secure your trip. The balance is due before departure.", showOnHome: true, sort: 1 },
   { category: "Booking", question: "How much is the deposit?", answer: "The deposit is a percentage of the confirmed tour price (currently 30%). The exact amount and the balance due date are shown on your quote before you pay.", showOnHome: true, sort: 2 },
   { category: "Booking", question: "Are your tours private?", answer: "Most of our tours are private: just you, your guide and driver. You choose the start date and can adjust the itinerary.", showOnHome: true, sort: 3 },
   { category: "Booking", question: "Can I customize a tour?", answer: "Yes. Every itinerary can be changed, or we can design a trip from scratch. Use our tailor-made form or contact an advisor.", showOnHome: true, sort: 4 },
-  { category: "Payments", question: "How do I pay?", answer: "By card through a secure hosted payment page (we never see or store your card number), by PayPal, or by bank transfer. Available methods are shown at checkout.", showOnHome: true, sort: 5 },
+  { category: "Payments", question: "How do I pay?", answer: "Once you approve your final itinerary and price, your advisor sends payment instructions in writing (for example an international bank transfer or a secure payment link). We never ask for card numbers by email.", showOnHome: true, sort: 5 },
   { category: "Payments", question: "Are prices in US dollars?", answer: "Yes. All prices and quotes are in USD. 'From' prices are per person and depend on group size, season and hotel choice.", showOnHome: false, sort: 6 },
   { category: "Travel", question: "Do I need a visa?", answer: "Most US travelers need a tourist visa unless they qualify for visa-free transit. See our visa guide, which links to the official sources.", showOnHome: true, sort: 7 },
   { category: "Travel", question: "Will there be shopping stops?", answer: "No. We never include forced or commission-based shopping stops.", showOnHome: true, sort: 8 },

@@ -1,18 +1,17 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { and, eq } from "drizzle-orm";
 import { Check } from "lucide-react";
-import { db, schema } from "@/lib/db";
+import { LANDING_PAGES } from "@/content/data";
 import { toursBySlugs } from "@/lib/queries";
 import { TourCard } from "@/components/site/TourCard";
 import { QuickQuoteForm } from "@/components/forms/QuickQuoteForm";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
+export const dynamicParams = false;
+export const generateStaticParams = () => LANDING_PAGES.map((l) => ({ slug: l.slug }));
 
 async function getLp(slug: string) {
-  const [lp] = await db.select().from(schema.landingPages).where(and(eq(schema.landingPages.slug, slug), eq(schema.landingPages.published, true)));
-  return lp ?? null;
+  return LANDING_PAGES.find((l) => l.slug === slug) ?? null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { PlainHeader } from "@/components/site/PageHero";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { Suspense } from "react";
+import { QuoteForTour } from "@/components/forms/QuoteForTour";
 import { QuickQuoteForm } from "@/components/forms/QuickQuoteForm";
-import { getTour } from "@/lib/queries";
+import { getPublishedTours } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -11,16 +13,15 @@ export const metadata = pageMeta({
   path: "/get-a-quote",
 });
 
-export default async function QuotePage({ searchParams }: { searchParams: Promise<{ tour?: string }> }) {
-  const { tour: slug } = await searchParams;
-  const tour = slug ? await getTour(slug) : null;
+export default async function QuotePage() {
+  const tours = (await getPublishedTours()).map((t) => ({ slug: t.slug, title: t.title }));
   return (
     <>
-      <PlainHeader title={tour ? `Get a free quote: ${tour.title}` : "Get a free quote"} eyebrow="Free · No obligation · Reply within 24h">
+      <PlainHeader title="Get a free quote" eyebrow="Free · No obligation · Reply within 24h">
         <Breadcrumbs items={[{ name: "Get a Free Quote", href: "/get-a-quote" }]} />
       </PlainHeader>
       <div className="container-x grid gap-14 py-12 lg:grid-cols-[1fr_340px]">
-        <div className="max-w-2xl"><QuickQuoteForm tour={tour?.slug} /></div>
+        <div className="max-w-2xl"><Suspense fallback={<QuickQuoteForm />}><QuoteForTour tours={tours} /></Suspense></div>
         <aside className="space-y-5 text-[15px] text-ink/80">
           <p>Prefer a full trip planner? <Link href="/tailor-made" className="link">Use our 6-step tailor-made form</Link>.</p>
           <p>Want to talk it through? <Link href="/contact#advisor-call" className="link">Book a free advisor call</Link>.</p>

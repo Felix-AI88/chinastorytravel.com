@@ -47,7 +47,6 @@ export function Footer({ site, destinations }: { site: SiteConfig; destinations:
             ["/travel-guide", "China travel guide"],
             ["/faq", "FAQ"],
             ["/contact", "Contact us"],
-            ["/my-trips", "My trips"],
           ]}
         />
       </div>

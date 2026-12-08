@@ -56,8 +56,8 @@ export function Header({ brand, email }: { brand: string; email: string }) {
           <a href={`mailto:${email}`} className="hidden text-sm font-medium xl:inline-flex xl:items-center xl:gap-1.5" aria-label="Email us">
             <Mail size={16} aria-hidden /> {email}
           </a>
-          <Link href="/get-a-quote" className={cn("btn !px-4 !py-2.5 text-sm", solid ? "bg-pine text-white hover:bg-pine-dark" : "bg-white text-ink hover:bg-rice")}>
-            Get a Free Quote
+          <Link href="/get-a-quote" className={cn("btn whitespace-nowrap !px-3 !py-2 text-[13px] sm:!px-4 sm:!py-2.5 sm:text-sm", solid ? "bg-pine text-white hover:bg-pine-dark" : "bg-white text-ink hover:bg-rice")}>
+            <span className="sm:hidden">Free Quote</span><span className="hidden sm:inline">Get a Free Quote</span>
           </Link>
           <button
             type="button"
@@ -81,8 +81,8 @@ export function Header({ brand, email }: { brand: string; email: string }) {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/my-trips" className="block py-3.5 text-lg font-medium">My Trips</Link>
+            <li className="pt-4">
+              <Link href="/get-a-quote" className="btn-primary w-full">Get a Free Quote</Link>
             </li>
           </ul>
         </nav>

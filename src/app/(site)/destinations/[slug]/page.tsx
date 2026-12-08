@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { QuickQuoteForm } from "@/components/forms/QuickQuoteForm";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
-export const revalidate = 300;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {

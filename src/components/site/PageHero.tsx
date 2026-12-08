@@ -32,7 +32,7 @@ export function PageHero({
   );
 }
 
-export function PlainHeader({ title, eyebrow, children }: { title: string; eyebrow?: string; children?: React.ReactNode }) {
+export function PlainHeader({ title, eyebrow, children }: { title: string; eyebrow?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <section className="border-b border-line bg-rice pt-28 pb-10 md:pt-32">
       <div className="container-x">

@@ -21,12 +21,3 @@ export function Honeypot() {
   );
 }
 
-export async function postJson<T = any>(url: string, body: unknown): Promise<{ ok: boolean; data: T & { error?: string } }> {
-  try {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const data = await res.json().catch(() => ({}));
-    return { ok: res.ok, data };
-  } catch {
-    return { ok: false, data: { error: "Network error — please try again or email us." } as any };
-  }
-}

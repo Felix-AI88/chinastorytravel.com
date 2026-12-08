@@ -5,7 +5,6 @@ import { PageHero } from "@/components/site/PageHero";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({
   title: "China Destinations — Where to Go in China",
   description: "Travel guides to China's top destinations for US travelers: Beijing, Shanghai, Xi'an, Chengdu, Guilin, Zhangjiajie, Yunnan, Hong Kong and more.",

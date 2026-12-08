@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Honeypot, postJson, useFormGuard } from "./useFormGuard";
+import { Honeypot } from "./useFormGuard";
+import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { trackEvent } from "@/lib/track-client";
 
 export function QuickQuoteForm({
   tour,
+  tourTitle,
   destination,
   compact = false,
   source = "quote",
@@ -13,6 +15,7 @@ export function QuickQuoteForm({
   landingSlug,
 }: {
   tour?: string;
+  tourTitle?: string;
   destination?: string;
   compact?: boolean;
   source?: string;
@@ -20,7 +23,6 @@ export function QuickQuoteForm({
   landingSlug?: string;
 }) {
   const router = useRouter();
-  const { guard } = useFormGuard();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -28,31 +30,32 @@ export function QuickQuoteForm({
     e.preventDefault();
     setErr(null);
     const fd = new FormData(e.currentTarget);
-    const body = {
-      type: tour ? "tour_inquiry" : type,
-      tourSlug: tour,
-      landingSlug,
-      firstName: fd.get("firstName"),
-      lastName: fd.get("lastName"),
-      email: fd.get("email"),
-      phone: fd.get("phone"),
-      startDate: fd.get("startDate") || undefined,
-      durationDays: fd.get("durationDays") ? Number(fd.get("durationDays")) : undefined,
-      adults: Number(fd.get("adults") || 2),
-      children: Number(fd.get("children") || 0),
-      destinations: destination ? [destination] : [],
-      message: fd.get("message"),
-      marketingOptIn: fd.get("marketingOptIn") === "on",
-      pageUrl: location.pathname,
-      source,
-      ...guard(),
-    };
+    const kind = tour ? "Tour inquiry" : type === "landing_page" ? "Quote request (landing page)" : "Free quote request";
     setBusy(true);
-    const { ok, data } = await postJson<{ ref: string }>("/api/inquiries", body);
+    const res = await sendInquiry(
+      kind,
+      {
+        tour: tourTitle ?? tour,
+        landingPage: landingSlug,
+        firstName: fd.get("firstName"),
+        lastName: fd.get("lastName"),
+        email: fd.get("email"),
+        phone: fd.get("phone"),
+        destination,
+        startDate: fd.get("startDate"),
+        tripLengthDays: fd.get("durationDays"),
+        adults: fd.get("adults"),
+        children: fd.get("children"),
+        message: fd.get("message"),
+        marketingOptIn: fd.get("marketingOptIn") === "on" ? "yes" : "no",
+        source,
+      },
+      { honeypot: honeypotValue() },
+    );
     setBusy(false);
-    if (!ok) return setErr(data.error ?? "Something went wrong. Please try again.");
-    trackEvent("generate_lead", { form: body.type, tour, value: 0, currency: "USD" });
-    router.push(`/inquiry/thank-you?ref=${encodeURIComponent(data.ref)}`);
+    if (!res.ok) return setErr(res.error);
+    trackEvent("generate_lead", { form: tour ? "tour_inquiry" : type, tour, value: 0, currency: "USD" });
+    router.push(`/inquiry/thank-you?ref=${res.ref}&mode=${res.mode}`);
   }
 
   return (

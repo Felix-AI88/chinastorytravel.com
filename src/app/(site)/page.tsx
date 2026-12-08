@@ -11,7 +11,6 @@ import { ReviewList } from "@/components/site/ReviewList";
 import { DemoPriceNotice } from "@/components/site/DemoPriceNotice";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export async function generateMetadata() {
   const site = await getSiteConfig();
@@ -31,7 +30,7 @@ const WHY = [
   { icon: Languages, title: "English-speaking guides", text: "Licensed local guides chosen for their knowledge, warmth and fluent English." },
   { icon: Ban, title: "No forced shopping", text: "We never schedule commission-based shop stops. Your time is yours." },
   { icon: Receipt, title: "Transparent pricing", text: "Itemized quotes in US dollars. What's included and excluded is always spelled out." },
-  { icon: CreditCard, title: "Secure online payment", text: "Pay a deposit on a secure hosted payment page. We never see or store your card number." },
+  { icon: CreditCard, title: "Pay only when you're sure", text: "Planning is free. You pay a deposit only after you approve your final itinerary and price in writing." },
   { icon: Headset, title: "24/7 local support", text: "A local contact you can reach any time during your trip, in English." },
   { icon: ShieldCheck, title: "Authentic experiences", text: "Hutong homes, cooking classes, tea farms — real China, beyond the photo stops." },
 ];
@@ -40,7 +39,7 @@ const STEPS = [
   { n: "01", t: "Tell us your plans", d: "Choose a tour or share your ideas in our 2-minute trip planner." },
   { n: "02", t: "Get your itinerary & quote", d: "A local advisor replies within 24 hours with a personalized plan and price in USD." },
   { n: "03", t: "Refine it together", d: "Adjust hotels, pace and experiences by email, WhatsApp or a video call." },
-  { n: "04", t: "Confirm with a deposit", d: "Secure your trip online. The balance is due before departure." },
+  { n: "04", t: "Confirm with a deposit", d: "Approve your final plan in writing, then pay a deposit. The balance is due before departure." },
   { n: "05", t: "Travel with local support", d: "Your guide meets you on arrival and our team is on call 24/7." },
 ];
 

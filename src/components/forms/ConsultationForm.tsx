@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Honeypot, postJson, useFormGuard } from "./useFormGuard";
+import { Honeypot } from "./useFormGuard";
+import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { trackEvent } from "@/lib/track-client";
 
 const SLOTS = ["Morning (9am–12pm)", "Afternoon (12–5pm)", "Evening (5–9pm)"];
@@ -10,7 +11,6 @@ const ZONES = ["Eastern (ET)", "Central (CT)", "Mountain (MT)", "Pacific (PT)", 
 /** Request a call with a travel advisor (video, phone or WhatsApp). */
 export function ConsultationForm() {
   const router = useRouter();
-  const { guard } = useFormGuard();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const minDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
@@ -20,22 +20,23 @@ export function ConsultationForm() {
     const fd = new FormData(e.currentTarget);
     setBusy(true);
     setErr(null);
-    const { ok, data } = await postJson<{ ref: string }>("/api/inquiries", {
-      type: "consultation",
-      firstName: fd.get("firstName"),
-      lastName: fd.get("lastName"),
-      email: fd.get("email"),
-      phone: fd.get("phone"),
-      preferredContact: fd.get("method"),
-      consultationTime: `${fd.get("date")} · ${fd.get("slot")} · ${fd.get("zone")}`,
-      message: fd.get("message"),
-      pageUrl: location.pathname,
-      ...guard(),
-    });
+    const res = await sendInquiry(
+      "Advisor call request",
+      {
+        firstName: fd.get("firstName"),
+        lastName: fd.get("lastName"),
+        email: fd.get("email"),
+        phone: fd.get("phone"),
+        callVia: fd.get("method"),
+        preferredTime: `${fd.get("date")} · ${fd.get("slot")} · ${fd.get("zone")}`,
+        message: fd.get("message"),
+      },
+      { honeypot: honeypotValue() },
+    );
     setBusy(false);
-    if (!ok) return setErr(data.error ?? "Something went wrong.");
+    if (!res.ok) return setErr(res.error);
     trackEvent("generate_lead", { form: "consultation", currency: "USD", value: 0 });
-    router.push(`/inquiry/thank-you?ref=${encodeURIComponent(data.ref)}&type=consultation`);
+    router.push(`/inquiry/thank-you?ref=${res.ref}&type=consultation&mode=${res.mode}`);
   }
 
   return (

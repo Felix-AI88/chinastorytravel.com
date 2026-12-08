@@ -3,31 +3,22 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MessageCircle, X, Send, Mail } from "lucide-react";
 import { trackEvent } from "@/lib/track-client";
+import { matchFaq } from "@/lib/faq-match";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-export function ChatWidget({ whatsapp, email }: { whatsapp: string | null; email: string }) {
+export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: string | null; email: string; faqs: { q: string; a: string }[] }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       role: "assistant",
       content:
-        "Hi! I can answer common questions about traveling in China and our tours. For a personal plan, a travel advisor replies within 24 hours.",
+        "Hi! I can answer common questions about traveling in China and our tours. For a personal plan, email us or request a free quote — a travel advisor replies within 24 hours.",
     },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [session, setSession] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let s = sessionStorage.getItem("cst_chat");
-    if (!s) {
-      s = crypto.randomUUID();
-      sessionStorage.setItem("cst_chat", s);
-    }
-    setSession(s);
-  }, []);
   useEffect(() => endRef.current?.scrollIntoView({ block: "end" }), [msgs, open]);
 
   async function send(text: string) {
@@ -36,22 +27,21 @@ export function ChatWidget({ whatsapp, email }: { whatsapp: string | null; email
     setMsgs(next);
     setInput("");
     setBusy(true);
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: session, messages: next.slice(-10) }),
-      });
-      const j = await res.json();
-      setMsgs((m) => [...m, { role: "assistant", content: j.reply ?? "Sorry, something went wrong. Please email us." }]);
-    } catch {
-      setMsgs((m) => [...m, { role: "assistant", content: "Sorry, I couldn't connect. Please email us or use WhatsApp." }]);
-    } finally {
-      setBusy(false);
-    }
+    await new Promise((r) => setTimeout(r, 350));
+    const hit = matchFaq(text, faqs);
+    setMsgs((m) => [
+      ...m,
+      {
+        role: "assistant",
+        content: hit
+          ? `${hit.a}\n\nAnything else? For a personal answer, email ${email}.`
+          : `Good question — a travel advisor can answer that personally. Email ${email} or request a free quote and we'll reply within 24 hours.`,
+      },
+    ]);
+    setBusy(false);
   }
 
-  const quick = ["Do I need a visa?", "How does the deposit work?", "Are your tours private?", "Best time to visit?"];
+  const quick = ["Do I need a visa?", "How does booking work?", "Are your tours private?", "Best time to visit?"];
 
   return (
     <>
@@ -70,7 +60,7 @@ export function ChatWidget({ whatsapp, email }: { whatsapp: string | null; email
           <div className="flex items-center justify-between bg-pine px-4 py-3 text-white">
             <div>
               <p className="font-semibold">Travel help</p>
-              <p className="text-xs text-white/70">Automated answers · advisors reply within 24h</p>
+              <p className="text-xs text-white/70">Instant answers to common questions · advisors reply within 24h</p>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close chat" className="p-1">
               <X size={20} />

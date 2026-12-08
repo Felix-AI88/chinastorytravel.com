@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects (301) — URLs from the previous static site
+/index.html        /               301
+/routes.html       /china-tours    301
+/route.html        /china-tours    301
+/about.html        /about          301
+/contact.html      /contact        301
+/tours             /china-tours    301
+/tours/*           /china-tours/:splat  301
+/guide/*           /travel-guide/:splat 301

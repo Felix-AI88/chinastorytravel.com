@@ -5,7 +5,6 @@ import { ReviewList } from "@/components/site/ReviewList";
 import { ReviewForm } from "@/components/forms/ReviewForm";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({ title: "Traveler Reviews", description: "Reviews from travelers who have toured China with us. We only publish reviews linked to real bookings.", path: "/reviews" });
 
 export default async function ReviewsPage() {

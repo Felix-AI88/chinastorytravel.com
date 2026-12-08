@@ -7,7 +7,6 @@ import { getSiteConfig } from "@/lib/settings";
 import { whatsappLink } from "@/lib/contact";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({
   title: "Contact Our China Travel Experts",
   description: "Email, WhatsApp or book a free call with a local China travel advisor. We reply within 24 hours.",

@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { fmtDate } from "@/lib/utils";
 
-export const revalidate = 300;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {

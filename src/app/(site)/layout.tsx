@@ -6,11 +6,11 @@ import { AttributionTracker } from "@/components/tracking/AttributionTracker";
 import { CookieConsent } from "@/components/tracking/CookieConsent";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSiteConfig, getTrackingSettings } from "@/lib/settings";
-import { getDestinations } from "@/lib/queries";
+import { getDestinations, getFaqs } from "@/lib/queries";
 import { organizationJsonLd } from "@/lib/seo";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [site, tracking, destinations] = await Promise.all([getSiteConfig(), getTrackingSettings(), getDestinations().catch(() => [])]);
+  const [site, tracking, destinations, faqs] = await Promise.all([getSiteConfig(), getTrackingSettings(), getDestinations(), getFaqs()]);
   const ads = { id: tracking.googleAdsId, lead: tracking.googleAdsLeadLabel, booking: tracking.googleAdsBookingLabel };
   return (
     <>
@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header brand={site.brandName} email={site.contact.email} />
       <main id="main">{children}</main>
       <Footer site={site} destinations={destinations} />
-      <ChatWidget whatsapp={site.contact.whatsapp} email={site.contact.email} />
+      <ChatWidget whatsapp={site.contact.whatsapp} email={site.contact.email} faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
       <CookieConsent metaPixelId={tracking.metaPixelId && /^\d{6,20}$/.test(tracking.metaPixelId) ? tracking.metaPixelId : null} />
       <AttributionTracker />
       <JsonLd data={organizationJsonLd(site)} />

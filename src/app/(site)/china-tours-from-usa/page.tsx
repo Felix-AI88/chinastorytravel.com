@@ -6,7 +6,6 @@ import { TourCard } from "@/components/site/TourCard";
 import { Faq } from "@/components/site/Faq";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({
   title: "China Tours from the USA — Private Tours for American Travelers",
   description:

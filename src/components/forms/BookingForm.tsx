@@ -1,79 +1,65 @@
 "use client";
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Honeypot, postJson, useFormGuard } from "./useFormGuard";
-import { quoteTour, type CouponRule, type PriceAddOn } from "@/lib/pricing";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Honeypot } from "./useFormGuard";
+import { quoteTour, type PriceAddOn } from "@/lib/pricing";
+import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { usdCents } from "@/lib/format";
 import { trackEvent } from "@/lib/track-client";
 
 type Props = {
   tour: { slug: string; title: string; priceFromUsd: number; addOns: PriceAddOn[]; groupSizeMax: number; durationDays: number; priceConfirmed: boolean };
   depositPercent: number;
-  instantDeposit: boolean;
-  initialDate?: string;
 };
 
-export function BookingForm({ tour, depositPercent, instantDeposit, initialDate }: Props) {
+export function BookingForm({ tour, depositPercent }: Props) {
   const router = useRouter();
-  const { guard } = useFormGuard();
-  const [startDate, setStartDate] = useState(initialDate ?? "");
+  const month = useSearchParams().get("month");
+  const [startDate, setStartDate] = useState(month && /^\d{4}-\d{2}$/.test(month) ? `${month}-01` : "");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [addOns, setAddOns] = useState<string[]>([]);
-  const [coupon, setCoupon] = useState<CouponRule | undefined>();
-  const [couponInput, setCouponInput] = useState("");
-  const [couponMsg, setCouponMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const minDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
 
   const q = useMemo(
-    () => quoteTour({ priceFromUsd: tour.priceFromUsd, adults, children, addOns: tour.addOns, selectedAddOnIds: addOns, coupon, depositPercent }),
-    [tour, adults, children, addOns, coupon, depositPercent],
+    () => quoteTour({ priceFromUsd: tour.priceFromUsd, adults, children, addOns: tour.addOns, selectedAddOnIds: addOns, depositPercent }),
+    [tour, adults, children, addOns, depositPercent],
   );
-
-  async function applyCoupon() {
-    setCouponMsg(null);
-    if (!couponInput.trim()) return;
-    const { ok, data } = await postJson<{ coupon: CouponRule }>("/api/coupons/validate", { code: couponInput.trim() });
-    if (!ok) {
-      setCoupon(undefined);
-      return setCouponMsg(data.error ?? "Invalid code");
-    }
-    setCoupon(data.coupon);
-  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErr(null);
     const fd = new FormData(e.currentTarget);
     setBusy(true);
-    const { ok, data } = await postJson<{ ref: string; next: string }>("/api/bookings", {
-      tourSlug: tour.slug,
-      startDate,
-      adults,
-      children,
-      addOns,
-      hotelLevel: fd.get("hotelLevel"),
-      couponCode: coupon && !q.couponError ? coupon.code : undefined,
-      firstName: fd.get("firstName"),
-      lastName: fd.get("lastName"),
-      email: fd.get("email"),
-      phone: fd.get("phone"),
-      state: fd.get("state"),
-      specialRequests: fd.get("specialRequests"),
-      acceptTerms: fd.get("acceptTerms") === "on",
-      marketingOptIn: fd.get("marketingOptIn") === "on",
-      ...guard(),
-    });
+    const res = await sendInquiry(
+      "Booking request",
+      {
+        tour: tour.title,
+        startDate,
+        adults,
+        children,
+        addOns: q.addOnLines.map((l) => l.name),
+        hotelLevel: fd.get("hotelLevel"),
+        estimatedTotalUsd: usdCents(q.totalCents),
+        firstName: fd.get("firstName"),
+        lastName: fd.get("lastName"),
+        email: fd.get("email"),
+        phone: fd.get("phone"),
+        usState: fd.get("state"),
+        specialRequests: fd.get("specialRequests"),
+        acceptedTerms: fd.get("acceptTerms") === "on" ? "yes" : "no",
+        marketingOptIn: fd.get("marketingOptIn") === "on" ? "yes" : "no",
+      },
+      { honeypot: honeypotValue() },
+    );
     setBusy(false);
-    if (!ok) return setErr(data.error ?? "Something went wrong.");
+    if (!res.ok) return setErr(res.error);
     trackEvent("begin_checkout", { currency: "USD", value: q.totalCents / 100, items: [{ item_id: tour.slug, item_name: tour.title }] });
     trackEvent("generate_lead", { form: "booking", currency: "USD", value: q.totalCents / 100 });
-    router.push(data.next);
+    router.push(`/inquiry/thank-you?ref=${res.ref}&type=booking&mode=${res.mode}`);
   }
-
-  const payNow = instantDeposit && tour.priceConfirmed;
 
   return (
     <form onSubmit={onSubmit} className="relative grid gap-10 lg:grid-cols-[1fr_360px]">
@@ -136,22 +122,13 @@ export function BookingForm({ tour, depositPercent, instantDeposit, initialDate 
           <dl className="mt-5 space-y-2 text-[14px]">
             <div className="flex justify-between"><dt>{q.travelers} × ${tour.priceFromUsd.toLocaleString()}</dt><dd>{usdCents(q.baseCents)}</dd></div>
             {q.addOnLines.map((l) => <div key={l.id} className="flex justify-between"><dt className="pr-3">{l.name}{l.qty > 1 ? ` × ${l.qty}` : ""}</dt><dd>{usdCents(l.cents)}</dd></div>)}
-            {q.discountCents > 0 && <div className="flex justify-between text-ok"><dt>Promo {coupon?.code}</dt><dd>−{usdCents(q.discountCents)}</dd></div>}
             <div className="flex justify-between border-t border-line pt-3 text-[17px] font-semibold"><dt>Estimated total</dt><dd>{usdCents(q.totalCents)}</dd></div>
-            <div className="flex justify-between text-stone"><dt>Deposit ({depositPercent}%)</dt><dd>{usdCents(q.depositCents)}</dd></div>
+            <div className="flex justify-between text-stone"><dt>Deposit to confirm ({depositPercent}%)</dt><dd>{usdCents(q.depositCents)}</dd></div>
           </dl>
-          <div className="mt-4 flex gap-2">
-            <label htmlFor="coupon" className="sr-only">Promo code</label>
-            <input id="coupon" className="field !py-2 uppercase" placeholder="Promo code" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} maxLength={40} />
-            <button type="button" className="btn-outline !py-2" onClick={applyCoupon}>Apply</button>
-          </div>
-          {(couponMsg || q.couponError) && <p className="mt-2 text-[13px] text-danger">{couponMsg ?? q.couponError}</p>}
           {err && <p role="alert" className="mt-4 text-[14px] text-danger">{err}</p>}
-          <button className="btn-primary mt-5 w-full" disabled={busy}>{busy ? "Submitting…" : payNow ? "Continue to deposit" : "Request to book"}</button>
+          <button className="btn-primary mt-5 w-full" disabled={busy}>{busy ? "Sending…" : "Request to book"}</button>
           <p className="mt-3 text-[12px] leading-snug text-stone">
-            {payNow
-              ? "You'll pay the deposit on a secure payment page. The balance is due before departure."
-              : "No payment now. Your advisor confirms availability and the final price (usually within 24 hours), then sends a secure link to pay the deposit."}
+            No payment now. Your advisor confirms availability and the final price by email within 24 hours and explains how to pay the deposit. Nothing is booked until you confirm.
           </p>
         </div>
       </aside>

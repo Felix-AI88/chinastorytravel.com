@@ -5,7 +5,6 @@ import { PageHero } from "@/components/site/PageHero";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({
   title: "China Travel Guide for Americans — Visas, Money, Trains & Tips",
   description: "Practical China travel advice for US travelers: visa requirements, Alipay and WeChat Pay, eSIMs, high-speed trains, costs, safety and itineraries.",

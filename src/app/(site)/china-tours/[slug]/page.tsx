@@ -18,7 +18,7 @@ import { whatsappLink } from "@/lib/contact";
 import { usd } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {

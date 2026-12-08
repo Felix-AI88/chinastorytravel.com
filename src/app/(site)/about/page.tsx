@@ -4,7 +4,6 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { getSiteConfig } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({
   title: "About Us — Local China Travel Experts",
   description: "We are a China-based travel company designing private, tailor-made China tours for American travelers, with our own team on the ground.",
@@ -32,7 +31,7 @@ export default async function AboutPage() {
             <li><strong>Private by default.</strong> Your own guide and driver, on the dates you choose.</li>
             <li><strong>Transparent pricing in USD.</strong> Itemized quotes; we tell you exactly what&apos;s included.</li>
             <li><strong>No forced shopping.</strong> Never.</li>
-            <li><strong>Secure payments.</strong> Deposits and balances are paid on secure hosted payment pages; we never handle your card details.</li>
+            <li><strong>No surprises.</strong> You approve the final itinerary and price in writing before paying anything.</li>
             <li><strong>Support on the ground.</strong> A local team you can reach 24/7 during your trip.</li>
           </ul>
           {c.offices.length > 0 && (

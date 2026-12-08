@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
-import { Honeypot, postJson, useFormGuard } from "./useFormGuard";
+import { Honeypot } from "./useFormGuard";
+import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { trackEvent } from "@/lib/track-client";
 import { BUDGET_OPTIONS, INTEREST_OPTIONS } from "@/config/site";
 
@@ -47,9 +48,9 @@ const initial: State = {
   marketingOptIn: false,
 };
 
-export function TailorMadeForm({ destinations, preselect }: { destinations: { slug: string; name: string }[]; preselect?: string }) {
+export function TailorMadeForm({ destinations }: { destinations: { slug: string; name: string }[] }) {
   const router = useRouter();
-  const { guard } = useFormGuard();
+  const preselect = useSearchParams().get("destination") ?? undefined;
   const [step, setStep] = useState(0);
   const [s, setS] = useState<State>(initial);
   const [busy, setBusy] = useState(false);
@@ -88,27 +89,38 @@ export function TailorMadeForm({ destinations, preselect }: { destinations: { sl
     window.scrollTo({ top: document.getElementById("planner")!.offsetTop - 90, behavior: "smooth" });
   }
 
-  async function saveDraft() {
-    if (!/^\S+@\S+\.\S+$/.test(s.email)) return;
-    await postJson("/api/inquiries/draft", { email: s.email, data: { ...s, step } });
-  }
-
   async function submit() {
     if (!stepValid[5]) return setErr("Please enter your first name and a valid email.");
     setBusy(true);
     setErr(null);
-    const { ok, data } = await postJson<{ ref: string }>("/api/inquiries", {
-      type: "tailor_made",
-      ...s,
-      startDate: s.startDate || undefined,
-      pageUrl: location.pathname,
-      ...guard(),
-    });
+    const names = s.destinations.map((d) => destinations.find((x) => x.slug === d)?.name ?? (d === "not-sure" ? "Not sure — recommend" : d));
+    const res = await sendInquiry(
+      "Tailor-made trip request",
+      {
+        firstName: s.firstName,
+        lastName: s.lastName,
+        email: s.email,
+        phone: s.phone,
+        preferredContact: s.preferredContact,
+        destinations: names,
+        startDate: s.startDate,
+        dateFlexibility: s.dateFlexibility,
+        tripLengthDays: s.durationDays,
+        adults: s.adults,
+        children: s.children,
+        budgetPerPersonPerDay: BUDGET_OPTIONS.find((b) => b.value === s.budget)?.label ?? s.budget,
+        hotelLevel: s.hotelLevel,
+        interests: s.interests,
+        specialRequests: s.message,
+        marketingOptIn: s.marketingOptIn ? "yes" : "no",
+      },
+      { honeypot: honeypotValue() },
+    );
     setBusy(false);
-    if (!ok) return setErr(data.error ?? "Something went wrong. Please try again.");
+    if (!res.ok) return setErr(res.error);
     localStorage.removeItem(STORAGE);
     trackEvent("generate_lead", { form: "tailor_made", currency: "USD", value: 0 });
-    router.push(`/inquiry/thank-you?ref=${encodeURIComponent(data.ref)}&type=tailor_made`);
+    router.push(`/inquiry/thank-you?ref=${res.ref}&type=tailor_made&mode=${res.mode}`);
   }
 
   return (
@@ -213,7 +225,7 @@ export function TailorMadeForm({ destinations, preselect }: { destinations: { sl
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <label><span className="label">First name *</span><input className="field" autoComplete="given-name" value={s.firstName} onChange={(e) => up("firstName", e.target.value)} maxLength={80} /></label>
               <label><span className="label">Last name</span><input className="field" autoComplete="family-name" value={s.lastName} onChange={(e) => up("lastName", e.target.value)} maxLength={80} /></label>
-              <label><span className="label">Email *</span><input className="field" type="email" autoComplete="email" value={s.email} onChange={(e) => up("email", e.target.value)} onBlur={saveDraft} maxLength={200} /></label>
+              <label><span className="label">Email *</span><input className="field" type="email" autoComplete="email" value={s.email} onChange={(e) => up("email", e.target.value)} maxLength={200} /></label>
               <label><span className="label">Phone / WhatsApp</span><input className="field" type="tel" autoComplete="tel" placeholder="+1" value={s.phone} onChange={(e) => up("phone", e.target.value)} maxLength={40} /></label>
               <label className="sm:col-span-2">
                 <span className="label">Preferred way to talk</span>

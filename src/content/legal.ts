@@ -13,7 +13,7 @@ This policy explains how ${s.brandName} ("we", "us"), operated by ${s.company.le
 ## Information we collect
 
 - **Information you give us:** name, email, phone/WhatsApp number, travel dates, number of travelers, interests, special requests, and — after you book — passport details needed to reserve tickets, trains and hotels in China.
-- **Payment information:** payments are processed by our payment providers (such as Stripe, PayPal or Airwallex) on their own secure pages. **We do not receive or store your full card number.** We receive confirmation of payment, the amount and a transaction reference.
+- **Payment information:** payment arrangements are agreed with your advisor after you confirm your trip. **We never ask for your full card number by email or on this website.** We keep a record of payments received, the amount and a transaction reference.
 - **Automatic information:** pages visited, device and browser type, approximate location from your IP address, and how you reached our site (for example, an advertising campaign), collected through cookies and similar technologies.
 
 ## How we use it
@@ -59,7 +59,7 @@ Prices on this website are "from" prices per person in US dollars and are for gu
 - A booking is confirmed when you have paid the deposit (currently **${b.depositPercent}%** of the quoted total) and we have sent written confirmation.
 - The balance is due **${b.balanceDueDaysBeforeDeparture} days before departure** unless your quote states otherwise. For bookings made inside this period, the full amount is due at booking.
 - If the balance is not received by the due date, we may treat the booking as cancelled by you and apply the cancellation charges below.
-- Payments are made through third-party payment providers. Card details are entered on the provider's secure page and are never stored by us.
+- Payment methods and instructions are confirmed in writing by your advisor. We will never ask you to send card numbers by email.
 
 ## 3. Changes and cancellations
 

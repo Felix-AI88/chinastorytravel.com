@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { TourExplorer } from "@/components/site/TourExplorer";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {

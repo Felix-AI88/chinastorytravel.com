@@ -5,7 +5,6 @@ import { Faq } from "@/components/site/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, pageMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 export const metadata = pageMeta({ title: "China Tour FAQ — Booking, Payments & Travel", description: "Answers to common questions about booking a private China tour: deposits, payments, visas, guides and more.", path: "/faq" });
 
 export default async function FaqPage() {

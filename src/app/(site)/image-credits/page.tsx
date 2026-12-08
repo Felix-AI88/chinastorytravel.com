@@ -1,12 +1,17 @@
-import { db, schema } from "@/lib/db";
+import credits from "../../../../public/images/credits.json";
 import { PlainHeader } from "@/components/site/PageHero";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 3600;
 export const metadata = pageMeta({ title: "Image credits", description: "Photography credits and licenses.", path: "/image-credits" });
 
 export default async function Credits() {
-  const rows = await db.select().from(schema.media).orderBy(schema.media.url);
+  const rows = Object.entries(credits as Record<string, { title: string; author?: string; license: string; source: string }>).map(([k, c]) => ({
+    id: k,
+    alt: String(c.title).replace(/^File:/, "").replace(/\.[a-z]+$/i, ""),
+    credit: c.author || "Unknown",
+    license: c.license,
+    sourceUrl: c.source,
+  }));
   return (
     <>
       <PlainHeader title="Image credits" />
