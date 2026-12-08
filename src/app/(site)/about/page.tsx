@@ -49,7 +49,6 @@ export default async function AboutPage() {
             <dl className="mt-4 space-y-3">
               <div><dt className="text-[13px] text-stone">Legal entity</dt><dd>{c.legalName ?? "[To be confirmed]"}</dd></div>
               <div><dt className="text-[13px] text-stone">China travel agency business license (旅行社业务经营许可证)</dt><dd>{c.chinaTravelAgencyLicense ?? "[License number to be displayed once confirmed]"}</dd></div>
-              <div><dt className="text-[13px] text-stone">US seller-of-travel registration (if applicable)</dt><dd>{c.usSellerOfTravel ?? "[To be confirmed — e.g. California, Florida, Washington or Hawaii registration if required]"}</dd></div>
               {c.registeredAddress && <div><dt className="text-[13px] text-stone">Registered address</dt><dd>{c.registeredAddress}</dd></div>}
             </dl>
           </div>

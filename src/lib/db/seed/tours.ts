@@ -19,16 +19,9 @@ export const C = {
   hongkong: { city: "Hong Kong", lat: 22.32, lng: 114.17 },
 };
 
-export const STANDARD_CANCELLATION = `Deposits and payments are refunded according to how far before departure you cancel:
+export const STANDARD_CANCELLATION = `Once your booking is confirmed, it cannot be cancelled and payments are non-refundable. Please review your itinerary, dates and traveler details carefully before you confirm. We strongly recommend travel insurance with trip-cancellation cover.
 
-- 60+ days before departure: full refund of your deposit, minus non-refundable third-party costs already incurred (e.g. flight or train tickets issued at your request), which we always itemize.
-- 30–59 days before departure: 50% of the deposit is refunded; any balance already paid is refunded in full.
-- 15–29 days before departure: 25% of the total tour price is retained.
-- 14 days or less: 50% of the total tour price is retained; no-shows are non-refundable.
-
-If we have to cancel for reasons within our control, you receive a 100% refund. Date changes made more than 30 days before departure are free, subject to availability.
-
-[PLACEHOLDER — must be reviewed by the company and a qualified lawyer before launch.]`;
+If we have to cancel for reasons within our control, you receive a 100% refund.`;
 
 const STD_INCLUDED = [
   "Private English-speaking guide for all sightseeing days",
