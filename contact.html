@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact us · China Story Travel</title>
+<meta name="claude:search" content="Contact page for China Story Travel: email and other contact details, plus a trip enquiry form for dates, group size and interests that turns into a ready-to-send email. Mobile-first.">
+<meta name="description" content="Contact page for China Story Travel: email and other contact details, plus a trip enquiry form for dates, group size and interests that turns into a ready-to-send email. Mobile-first.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><span class="seal">游</span>China Story Travel</a><nav class="nav"><a href="index.html">Home</a><a href="routes.html">Tours</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
+<main>
+<section class="band"><div class="wrap"><h1>Plan your China trip</h1><p>Send us your ideas and a travel consultant will reply, usually within one working day. <span class="guess">Reply time to confirm</span></p>
+<div class="ways">
+<div class="way"><b>Email</b><span><a href="mailto:inquiry@chinastorytravel.com">inquiry@chinastorytravel.com</a></span></div>
+<div class="way"><b>WhatsApp</b><span>To be added</span><div><span class="guess">to be added</span></div></div>
+<div class="way"><b>WeChat</b><span>To be added</span><div><span class="guess">to be added</span></div></div>
+</div></div></section>
+<section class="band alt"><div class="wrap"><h2>Trip enquiry</h2>
+<form id="f" novalidate>
+<label>Tour<select id="route"><option value="">Not sure yet, please suggest one</option></select></label>
+<div class="row2"><label>Arrival date<input id="date" type="date"></label><label>Travellers<input id="people" type="number" min="1" value="2" inputmode="numeric"></label></div>
+<div class="row2"><label>Your name<input id="name" autocomplete="name"></label><label>Country<input id="country" autocomplete="country-name"></label></div>
+<label>Email or WhatsApp<input id="phone" autocomplete="email" placeholder="So we can reply to you"></label>
+<label>Anything else<textarea id="msg" placeholder="Budget, hotel style, children or older travellers, food needs…"></textarea></label>
+<button class="btn" type="submit">Create my enquiry</button>
+<p class="note" id="err" role="alert"></p>
+</form>
+<div id="done" hidden><h3>Your enquiry is ready. Send it by email, or copy it into WhatsApp.</h3><div class="out" id="out"></div><p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" id="mail" href="#">Send by email</a><button class="btn ghost" id="copy" type="button">Copy text</button></p><p class="note" id="copied" role="status"></p></div>
+<p class="note">The site is static, so this form does not send anything by itself; it prepares an email to inquiry@chinastorytravel.com. Direct online submission needs a form service. <span class="guess">Your decision</span></p>
+</div></section></main><footer class="band"><div class="wrap"><b style="color:#fff">China Story Travel</b>
+<div>chinastorytravel.com · <a href="mailto:inquiry@chinastorytravel.com">inquiry@chinastorytravel.com</a></div>
+<div>Phone, WhatsApp, office address and travel agency licence no. <span class="guess">to be added</span></div></div></footer>
+<div class="dock"><div class="wrap"><a class="btn ghost" href="routes.html">Browse tours</a><a class="btn" href="contact.html">Free enquiry</a></div></div>
+<script src="site.js"></script><script>{
+const $=id=>document.getElementById(id),sel=$('route'),F=['date','people','name','country','phone','msg'];
+sel.insertAdjacentHTML('beforeend',ROUTES.map(r=>`<option value="${r.id}">${esc(r.name)} (${r.days} days)</option>`).join(''));
+const pre=location.hash.slice(1);if(ROUTES.some(r=>r.id===pre))sel.value=pre;
+const KEY='enquiry-draft';try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of F)if(d[k])$(k).value=d[k];if(!pre&&d.route)sel.value=d.route}catch(_){}
+$('f').addEventListener('input',()=>{const d={route:sel.value};for(const k of F)d[k]=$(k).value;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('phone').value.trim()){$('err').textContent='Please leave an email or WhatsApp number so we can reply.';$('phone').focus();return}$('err').textContent='';
+const r=ROUTES.find(x=>x.id===sel.value);
+const t=`Tour: ${r?r.name:'Please suggest one'}\nArrival date: ${$('date').value||'Not decided'}\nTravellers: ${$('people').value||'-'}\nName: ${$('name').value||'-'}\nCountry: ${$('country').value||'-'}\nContact: ${$('phone').value}\nNotes: ${$('msg').value||'-'}`;
+$('out').textContent=t;$('mail').href='mailto:inquiry@chinastorytravel.com?subject='+encodeURIComponent('Trip enquiry'+(r?': '+r.name:''))+'&body='+encodeURIComponent(t);$('done').hidden=false;$('done').scrollIntoView({behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copied').textContent='Copied.'}catch(_){$('copied').textContent='Could not copy. Please select the text above and copy it.'}});
+}</script></body></html>

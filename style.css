@@ -1,0 +1,85 @@
+/*
+VOICE: a warm, dependable local China specialist talking plainly to first-time visitors
+IDEA: a travel notebook stamped with a red seal; every route is one itinerary sheet
+PICTURE: layered ink-wash mountains with a red seal sun, each route in its own colours
+COLOUR and TYPE: white ground, seal red #c8372d, ink blue #16294a, gold #f0b429; serif titles, system sans body, no web fonts
+LAYOUT: one column on phones, scrollable top nav, fixed enquiry bar at the bottom; 2-3 columns on wide screens, max 1180px
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1626);--card:light-dark(#f6f3ee,#16213a);--ink:light-dark(#1b1b1f,#eef0f5);--mute:light-dark(#5d6070,#a8afc2);
+--red:light-dark(#c8372d,#ef6a5c);--blue:light-dark(#16294a,#c9d6f2);--gold:#f0b429;--line:light-dark(#e6e1d8,#26324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman","Songti SC",serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em;color:var(--blue)}
+h1{font-size:clamp(30px,7vw,48px)}h2{font-size:clamp(22px,4.6vw,30px)}h3{font-size:19px}
+a{color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band.alt{background:var(--card)}
+/* 头部导航 */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px);overflow-x:auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);text-decoration:none;flex:none;font-size:17px}
+.seal{width:30px;height:30px;border-radius:7px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Songti SC","STSong",serif;font-size:15px}
+.nav{display:flex;gap:4px;margin-left:auto;flex:none}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.nav a[aria-current]{background:var(--red);color:#fff}
+.nav a:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* 首屏山水 */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+:root .hero{background:#16294a}
+.hero .wrap{display:grid;gap:14px;padding:clamp(28px,5vw,60px) max(5vw,16px) 0;position:relative;z-index:1}
+.hero h1{color:#fff}.hero p{margin:0;max-width:36em;color:#dfe6f5}
+.scene{display:block;width:100%;height:auto}
+.hero .scene{margin-top:8px;height:clamp(150px,30vw,300px)}
+/* 待确认标记 */
+.guess{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:10px;background:#fff3cf;color:#7a5200;border:1px dashed #d49a00;vertical-align:middle;white-space:nowrap;font-family:inherit;font-weight:400}
+.note{font-size:14px;color:var(--mute)}
+/* 筛选 */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:10px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+/* 线路卡片 */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .scene{aspect-ratio:16/7;height:auto}
+.card .body{padding:14px 16px 16px;display:grid;gap:6px;flex:1}
+.card h3{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mute)}
+.price{font-size:22px;font-weight:700;color:var(--red);white-space:nowrap}.price small{font-size:13px;font-weight:400;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+/* 详情 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:14px 0 0}
+.facts div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:13px;font-weight:400;color:#b9c6e3}.facts span{color:#fff;font-size:17px;white-space:nowrap}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.days li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.days .d{font-family:Georgia,serif;font-size:19px;color:var(--red);line-height:1.2}
+.days h3{margin:0 0 2px;font-size:17px}.days p{margin:0;color:var(--mute);font-size:15px}
+.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.list{margin:0;padding-left:1.2em}.list li{margin:4px 0}
+/* 按钮与表单 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--red);color:#fff;text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px;align-items:center}.dock .btn{flex:1}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:400}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.way{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.way b{display:block;font-size:14px;color:var(--mute);font-weight:400}.way span{font-size:19px;font-weight:700;color:var(--blue);overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.steps li{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:8px}
+footer{background:#16294a;color:#c9d3ea;font-size:14px}footer a{color:#fff}
+footer .wrap{display:grid;gap:6px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
