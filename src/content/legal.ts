@@ -34,7 +34,7 @@ You can unsubscribe from marketing emails at any time. Depending on your state o
 
 ## Retention and security
 
-We keep booking records for as long as needed for the trip, accounting, tax and legal purposes, and inquiry records for up to [X] years. We use encryption in transit, access controls and reputable service providers to protect your data.
+We keep inquiry and booking records indefinitely, so we can serve returning travelers and meet accounting, tax and legal obligations. You can ask us to delete your information at any time (see "Your choices and rights"), unless we are legally required to keep it. We use encryption in transit, access controls and reputable service providers to protect your data.
 
 ## Children
 
@@ -83,28 +83,21 @@ If something isn't right during your trip, tell your guide or our 24/7 support l
 
 ## 8. Governing law
 
-[TO BE DETERMINED BY COUNSEL — including any disclosures required under US state seller-of-travel laws: ${s.company.usSellerOfTravel ?? "[REGISTRATION NO. IF APPLICABLE]"}].`;
+[TO BE DETERMINED BY COUNSEL].`;
 }
 
 export function cancellationPolicy(s: SiteConfig, b: BusinessSettings) {
   return `_Last updated: [DATE — set on approval]_
 
-We understand plans change. This policy applies unless your written quote or confirmation states different terms (for example, for special-event hotels or non-refundable flights).
+This policy applies unless your written quote or confirmation states different terms.
 
 ## Cancellation by you
 
-| When you cancel (days before departure) | Cancellation charge |
-|---|---|
-| 60 days or more | Deposit refunded, minus any non-refundable third-party costs already paid on your behalf (itemized) |
-| 30–59 days | 50% of the deposit |
-| 15–29 days | 25% of the total trip price |
-| 14 days or fewer / no-show | 50% of the total trip price |
-
-Cancellations must be made in writing to ${s.contact.email}. Refunds are issued to the original payment method within [10] business days of written cancellation.
+**Once your booking is confirmed, it cannot be cancelled and all payments are non-refundable**, including no-shows and unused services. Please check your itinerary, dates and traveler details carefully before you confirm. We strongly recommend travel insurance that covers trip cancellation.
 
 ## Changes by you
 
-Date changes requested more than 30 days before departure are free, subject to availability and any price difference. Later changes may incur third-party charges.
+After confirmation, we will try to help with changes where suppliers allow, but cannot guarantee them. Any supplier charges or price difference are payable by you.
 
 ## Cancellation or changes by us
 

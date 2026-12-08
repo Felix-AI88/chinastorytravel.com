@@ -24,7 +24,6 @@ export type SiteConfig = {
   company: {
     legalName: string | null;
     chinaTravelAgencyLicense: string | null; // 旅行社业务经营许可证编号
-    usSellerOfTravel: string | null; // e.g. CA SoT / FL / WA / HI registration, if applicable
     foundedYear: number | null;
     registeredAddress: string | null;
     offices: string[];
@@ -54,9 +53,9 @@ export const defaultSiteConfig: SiteConfig = {
     address: null,
   },
   company: {
-    legalName: null, // e.g. 猜你喜欢（北京）旅行社有限公司 — confirm the exact English legal name before publishing
+    // Chinese name as shown on youliketravel.cn; the English rendering is a transliteration, not a registered English name.
+    legalName: "Cainixihuan (Beijing) Travel Agency Co., Ltd. (猜你喜欢（北京）旅行社有限公司)",
     chinaTravelAgencyLicense: null,
-    usSellerOfTravel: null,
     foundedYear: null,
     registeredAddress: null,
     // Source: the company's Chinese website (youliketravel.cn). Confirm before launch.
