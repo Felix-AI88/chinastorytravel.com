@@ -27,11 +27,11 @@ Cloudflare-specific.
 Every form (free quote, tailor-made planner, booking request, advisor call, review) creates a reference
 number like `CST-7K2Q9M`.
 
-- **Recommended:** create a free Web3Forms access key for inquiry@chinastorytravel.com and set
-  `NEXT_PUBLIC_FORM_ENDPOINT=https://api.web3forms.com/submit` and `NEXT_PUBLIC_FORM_ACCESS_KEY`.
-  Requests are then emailed to you directly.
-- **Without it:** the visitor's own email app opens with the request pre-filled to inquiry@…; the
-  thank-you page shows the text with a copy button in case no email app is set up.
+- Requests are sent through Web3Forms (access key for inquiry@chinastorytravel.com is the default in
+  `src/lib/submit.ts`; override with `NEXT_PUBLIC_FORM_ENDPOINT` / `NEXT_PUBLIC_FORM_ACCESS_KEY`) and
+  arrive in the inbox directly.
+- If the form service can't be reached, the visitor's own email app opens with the request pre-filled;
+  the thank-you page shows the text with a copy button.
 
 ## Editing content
 
@@ -52,4 +52,3 @@ Push to the deploy branch and the host rebuilds the site.
 - Confirm or adjust the eight sample tour prices.
 - Fill in the company legal name and China travel agency license number in `src/config/site.ts`.
 - Have the privacy policy, terms and cancellation policy reviewed, then set `legalPagesReviewed: true`.
-- Set up the Web3Forms key (above) and send yourself a test request.

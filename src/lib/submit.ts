@@ -10,8 +10,9 @@
  */
 import { defaultSiteConfig as siteConfig } from "@/config/site";
 
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
-const ACCESS_KEY = process.env.NEXT_PUBLIC_FORM_ACCESS_KEY ?? "";
+// Web3Forms access key for inquiry@chinastorytravel.com (public by design). Override with env vars if needed.
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://api.web3forms.com/submit";
+const ACCESS_KEY = process.env.NEXT_PUBLIC_FORM_ACCESS_KEY || "660b7a74-94c1-400d-8399-defccb890ed8";
 
 export const formServiceConfigured = () => !!ENDPOINT;
 
@@ -69,6 +70,7 @@ export async function sendInquiry(kind: string, fields: Record<string, unknown>,
           name,
           message: text,
           ...clean,
+          botcheck: "",
           reference: ref,
           utm: JSON.stringify(src),
         }),
