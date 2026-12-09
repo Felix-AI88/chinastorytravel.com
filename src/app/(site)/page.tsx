@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, Users, Languages, Ban, Receipt, CreditCard, Headset, Sparkles } from "lucide-react";
+import { MessageCircle, ShieldCheck, Users, Languages, Ban, Receipt, CreditCard, Headset, Sparkles } from "lucide-react";
 import { getApprovedReviews, getArticles, getDestinations, getFaqs, getPublishedTours, getThemes } from "@/lib/queries";
 import { getBusinessSettings, getSiteConfig } from "@/lib/settings";
 import { TourCard } from "@/components/site/TourCard";
@@ -10,6 +10,7 @@ import { TourSearchBar } from "@/components/site/TourSearchBar";
 import { ReviewList } from "@/components/site/ReviewList";
 import { DemoPriceNotice } from "@/components/site/DemoPriceNotice";
 import { pageMeta } from "@/lib/seo";
+import { whatsappLink } from "@/lib/contact";
 
 
 export async function generateMetadata() {
@@ -44,7 +45,7 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const [tours, destinations, themes, articles, faqs, reviews, biz] = await Promise.all([
+  const [tours, destinations, themes, articles, faqs, reviews, biz, site] = await Promise.all([
     getPublishedTours(),
     getDestinations(),
     getThemes(),
@@ -52,6 +53,7 @@ export default async function HomePage() {
     getFaqs(),
     getApprovedReviews(),
     getBusinessSettings(),
+    getSiteConfig(),
   ]);
   const featured = tours.filter((t) => t.featured).slice(0, 6);
   const guides = articles.slice(0, 3);
@@ -74,6 +76,17 @@ export default async function HomePage() {
             <Link href="/tailor-made" className="btn-ghost-light">Plan My Trip</Link>
             <Link href="/get-a-quote" className="btn-gold">Get a Free Quote</Link>
           </div>
+          {site.contact.whatsapp.length > 0 && (
+            <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-white/90">
+              <MessageCircle size={18} className="text-gold" aria-hidden />
+              <span>WhatsApp us:</span>
+              {site.contact.whatsapp.map((w) => (
+                <a key={w.number} href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                  {w.display} <span className="text-white/60">({w.label})</span>
+                </a>
+              ))}
+            </p>
+          )}
           <div className="mt-10">
             <TourSearchBar destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
           </div>
@@ -238,6 +251,17 @@ export default async function HomePage() {
             <Link href="/get-a-quote" className="btn-gold">Get a Free Quote</Link>
             <Link href="/tailor-made" className="btn-ghost-light">Plan My Trip</Link>
           </div>
+          {site.contact.whatsapp.length > 0 && (
+            <p className="mt-6 flex justify-center flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-white/90">
+              <MessageCircle size={18} className="text-gold" aria-hidden />
+              <span>WhatsApp us:</span>
+              {site.contact.whatsapp.map((w) => (
+                <a key={w.number} href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                  {w.display} <span className="text-white/60">({w.label})</span>
+                </a>
+              ))}
+            </p>
+          )}
         </div>
       </section>
     </>

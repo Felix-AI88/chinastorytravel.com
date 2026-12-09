@@ -45,7 +45,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
   if (!tour) notFound();
   const [all, site, biz, reviews] = await Promise.all([getPublishedTours(), getSiteConfig(), getBusinessSettings(), getApprovedReviews(tour.id)]);
   const related = relatedTours(all, tour);
-  const wa = whatsappLink(site.contact.whatsapp, `Hi! I'm interested in "${tour.title}".`);
+  const wa = whatsappLink(site.contact.whatsapp[0]?.number, `Hi! I'm interested in "${tour.title}".`);
   const gallery = [{ src: tour.heroImage, alt: tour.heroAlt || tour.title }, ...tour.gallery.filter((g) => g.src !== tour.heroImage)];
   const showSample = !tour.priceConfirmed && biz.showDemoPriceNotice;
 

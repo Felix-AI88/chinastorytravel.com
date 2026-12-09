@@ -7,7 +7,6 @@ type D = { slug: string; name: string };
 
 export function Footer({ site, destinations }: { site: SiteConfig; destinations: D[] }) {
   const year = new Date().getFullYear();
-  const wa = whatsappLink(site.contact.whatsapp, "Hi! I'm planning a trip to China.");
   return (
     <footer className="bg-pine-dark text-white/75">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -18,11 +17,11 @@ export function Footer({ site, destinations }: { site: SiteConfig; destinations:
             <li>
               <a className="hover:text-white" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
             </li>
-            {wa && (
-              <li>
-                <a className="hover:text-white" href={wa} target="_blank" rel="noopener">WhatsApp: +{site.contact.whatsapp}</a>
+            {site.contact.whatsapp.map((w) => (
+              <li key={w.number}>
+                <a className="hover:text-white" href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener">WhatsApp ({w.label}): {w.display}</a>
               </li>
-            )}
+            ))}
             {site.contact.phoneUS && <li>US: {site.contact.phoneUS}</li>}
             <li className="text-white/55">{site.contact.officeHours}</li>
           </ul>

@@ -15,7 +15,6 @@ export const metadata = pageMeta({
 
 export default async function ContactPage() {
   const site = await getSiteConfig();
-  const wa = whatsappLink(site.contact.whatsapp, "Hi! I'm planning a trip to China.");
   return (
     <>
       <PlainHeader title="Talk to a China travel expert" eyebrow="Contact us">
@@ -24,7 +23,7 @@ export default async function ContactPage() {
       <div className="container-x grid gap-14 py-14 lg:grid-cols-[340px_1fr]">
         <aside className="space-y-7 text-[15px]">
           <div className="flex gap-3"><Mail className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Email</p><a className="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div></div>
-          <div className="flex gap-3"><MessageCircle className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">WhatsApp</p>{wa ? <a className="link" href={wa} target="_blank" rel="noopener">Message us on WhatsApp</a> : <p className="text-stone">[WhatsApp number — to be configured in Admin › Settings]</p>}</div></div>
+          <div className="flex gap-3"><MessageCircle className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">WhatsApp</p>{site.contact.whatsapp.map((w) => <p key={w.number}><a className="link" href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener">{w.display}</a> <span className="text-stone">({w.label})</span></p>)}</div></div>
           <div className="flex gap-3"><Clock className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Response time</p><p className="text-ink/75">{site.contact.officeHours}</p></div></div>
           <div className="flex gap-3"><CalendarCheck className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Advisor call</p><a className="link" href="#advisor-call">Book a free 20-minute call</a></div></div>
           {site.company.offices.length > 0 && <div><p className="font-semibold">Our offices in China</p><p className="text-ink/75">{site.company.offices.join(" · ")}</p></div>}

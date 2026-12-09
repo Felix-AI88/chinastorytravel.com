@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header brand={site.brandName} email={site.contact.email} />
       <main id="main">{children}</main>
       <Footer site={site} destinations={destinations} />
-      <ChatWidget whatsapp={site.contact.whatsapp} email={site.contact.email} faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+      <ChatWidget whatsapp={site.contact.whatsapp.map((w) => ({ number: w.number, label: w.label }))} email={site.contact.email} faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
       <CookieConsent metaPixelId={tracking.metaPixelId && /^\d{6,20}$/.test(tracking.metaPixelId) ? tracking.metaPixelId : null} />
       <AttributionTracker />
       <JsonLd data={organizationJsonLd(site)} />
