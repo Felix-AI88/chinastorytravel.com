@@ -16,7 +16,8 @@ export type SiteConfig = {
     email: string;
     phoneUS: string | null;
     phoneCN: string | null;
-    whatsapp: string | null; // digits only, international format, e.g. 8613800000000
+    // WhatsApp numbers shown on the site. number: digits only, international format; display: as shown to visitors.
+    whatsapp: { number: string; display: string; label: string }[];
     wechatId: string | null;
     officeHours: string;
     address: string | null;
@@ -47,7 +48,10 @@ export const defaultSiteConfig: SiteConfig = {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "inquiry@chinastorytravel.com",
     phoneUS: null,
     phoneCN: null,
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? null,
+    whatsapp: [
+      { number: "8618683692216", display: "+86 186 8369 2216", label: "China" },
+      { number: "85284806634", display: "+852 8480 6634", label: "Hong Kong" },
+    ],
     wechatId: null,
     officeHours: "Advisors reply within 24 hours, 7 days a week",
     address: null,

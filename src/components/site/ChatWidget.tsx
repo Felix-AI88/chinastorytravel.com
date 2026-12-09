@@ -7,7 +7,7 @@ import { matchFaq } from "@/lib/faq-match";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: string | null; email: string; faqs: { q: string; a: string }[] }) {
+export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: { number: string; label: string }[]; email: string; faqs: { q: string; a: string }[] }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
     {
@@ -86,11 +86,11 @@ export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: string | null;
           </div>
           <div className="border-t border-line p-3">
             <div className="mb-2 flex gap-2 text-[13px]">
-              {whatsapp && (
-                <a className="btn-outline !px-3 !py-1.5 text-[13px]" href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener" onClick={() => trackEvent("contact", { method: "whatsapp" })}>
-                  WhatsApp
+              {whatsapp.map((w) => (
+                <a key={w.number} className="btn-outline !px-3 !py-1.5 text-[13px]" href={`https://wa.me/${w.number}`} target="_blank" rel="noopener" onClick={() => trackEvent("contact", { method: "whatsapp" })}>
+                  WhatsApp {w.label === "Hong Kong" ? "HK" : w.label === "China" ? "CN" : w.label}
                 </a>
-              )}
+              ))}
               <a className="btn-outline !px-3 !py-1.5 text-[13px]" href={`mailto:${email}`} onClick={() => trackEvent("contact", { method: "email" })}>
                 <Mail size={14} /> Email
               </a>
