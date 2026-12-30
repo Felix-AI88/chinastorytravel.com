@@ -35,7 +35,7 @@ export function ConsultationForm() {
     );
     setBusy(false);
     if (!res.ok) return setErr(res.error);
-    trackEvent("generate_lead", { form: "consultation", currency: "USD", value: 0 });
+    if (res.accepted) trackEvent("generate_lead", { form: "consultation", currency: "USD", value: 0 });
     router.push(`/inquiry/thank-you?ref=${res.ref}&type=consultation&mode=${res.mode}`);
   }
 

@@ -23,6 +23,7 @@ export default async function ContactPage() {
       <div className="container-x grid gap-14 py-14 lg:grid-cols-[340px_1fr]">
         <aside className="space-y-7 text-[15px]">
           <div className="flex gap-3"><Mail className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Email</p><a className="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div></div>
+          <p className="link"><a href="https://t.me/Felix2008650" target="_blank" rel="noopener noreferrer">Telegram: @Felix2008650</a></p>
           <div className="flex gap-3"><MessageCircle className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">WhatsApp</p>{site.contact.whatsapp.map((w) => <p key={w.number}><a className="link" href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener">{w.display}</a> <span className="text-stone">({w.label})</span></p>)}</div></div>
           <div className="flex gap-3"><Clock className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Response time</p><p className="text-ink/75">{site.contact.officeHours}</p></div></div>
           <div className="flex gap-3"><CalendarCheck className="mt-0.5 text-gold" size={20} /><div><p className="font-semibold">Advisor call</p><a className="link" href="#advisor-call">Book a free 20-minute call</a></div></div>

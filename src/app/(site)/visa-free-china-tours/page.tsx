@@ -1,3 +1,4 @@
+import { RouteCheck } from "@/components/forms/RouteCheck";
 import Link from "next/link";
 import { getPublishedTours } from "@/lib/queries";
 import { PageHero } from "@/components/site/PageHero";
@@ -56,7 +57,7 @@ export default async function VisaFreePage() {
     <>
       <PageHero image="/images/shanghai-bund.jpg" alt="Shanghai's skyline at night" eyebrow="For US passport holders" title="See China for up to 10 days without a visa" breadcrumbs={<Breadcrumbs light items={[{ name: "Visa-Free China Tours", href: "/visa-free-china-tours" }]} />}>
         <p className="mt-4 max-w-2xl text-[18px] text-white/90">Stop in China on your way to another country or region. Here is how the rule works, and the private tours that fit inside it.</p>
-        <div className="mt-7 flex flex-wrap gap-3"><Link href="/get-a-quote" className="btn-gold">Check my route (free)</Link><Link href="#tours" className="btn-ghost-light">See tours that fit</Link></div>
+        <div className="mt-7 flex flex-wrap gap-3"><Link href="#route-check" className="btn-gold">Check my route (free)</Link><Link href="#tours" className="btn-ghost-light">See tours that fit</Link></div>
       </PageHero>
       <div className="container-x py-16">
         <h2 className="text-[32px]">Do you qualify?</h2>
@@ -92,9 +93,10 @@ export default async function VisaFreePage() {
 
         <div className="mt-16 flex flex-col justify-between gap-5 bg-pine p-8 text-white md:flex-row md:items-center">
           <div className="max-w-2xl"><h2 className="text-[28px]">Not sure your flights qualify?</h2><p className="mt-2 text-white/85">Send us your route and dates. We&apos;ll check them against the official rules, free of charge.</p></div>
-          <Link href="/get-a-quote" className="btn-gold shrink-0">Check my route</Link>
+          <Link href="#route-check" className="btn-gold shrink-0">Check my route</Link>
         </div>
 
+        <RouteCheck />
         <h2 className="mt-16 mb-4 text-[32px]">Questions</h2>
         <div className="max-w-3xl"><Faq items={FAQ} /></div>
         <p className="mt-6"><Link href="/travel-guide/china-visa-requirements-for-us-citizens" className="link">Read the full visa guide for US citizens</Link></p>

@@ -1,3 +1,4 @@
+import { SampleBudget } from "@/components/forms/SampleBudget";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, X, Clock, MapPin, Hotel, TrainFront, Languages, Users, CalendarDays } from "lucide-react";
@@ -152,6 +153,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
             </div>
           </section>
 
+          {showSample && tour.slug === "classic-china-golden-triangle" && <SampleBudget price={tour.priceFromUsd} slug={tour.slug} />}
           <section id="included" className="scroll-mt-32 pt-14">
             <h2 className="text-[30px]">What&apos;s included</h2>
             <div className="mt-6 grid gap-10 md:grid-cols-2">

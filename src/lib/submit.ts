@@ -31,10 +31,10 @@ function attribution() {
   }
 }
 
-export type InquiryResult = { ok: true; ref: string; mode: "form" | "email" } | { ok: false; error: string };
+export type InquiryResult = { ok: true; ref: string; mode: "form" | "email"; accepted: boolean } | { ok: false; error: string };
 
 export async function sendInquiry(kind: string, fields: Record<string, unknown>, opts: { honeypot?: string } = {}): Promise<InquiryResult> {
-  if (opts.honeypot) return { ok: true, ref: makeRef(), mode: "form" }; // silently drop bots
+  if (opts.honeypot) return { ok: true, ref: makeRef(), mode: "form", accepted: false }; // silently drop bots
   const ref = makeRef();
   const clean: Record<string, string> = {};
   for (const [k, v] of Object.entries(fields)) {
@@ -75,13 +75,19 @@ export async function sendInquiry(kind: string, fields: Record<string, unknown>,
           utm: JSON.stringify(src),
         }),
       });
-      if (res.ok) return { ok: true, ref, mode: "form" };
+      if (res.ok) {
+        const receipt = await res.json().catch(() => null);
+        const accepted = new URL(ENDPOINT, location.href).hostname === "api.web3forms.com"
+          ? receipt?.success === true
+          : receipt?.success !== false && receipt?.ok !== false;
+        if (accepted) return { ok: true, ref, mode: "form", accepted: true };
+      }
     } catch {}
     // fall through to the email app if the form service is unreachable
   }
   const href = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   window.location.href = href;
-  return { ok: true, ref, mode: "email" };
+  return { ok: true, ref, mode: "email", accepted: false };
 }
 
 export function honeypotValue() {

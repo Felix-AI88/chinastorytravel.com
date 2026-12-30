@@ -73,9 +73,9 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
   const toggle = (k: "destinations" | "interests", v: string) =>
     setS((x) => ({ ...x, [k]: x[k].includes(v) ? x[k].filter((i) => i !== v) : [...x[k], v] }));
 
-  const wechat = s.preferredContact === "wechat";
-  const needsNumber = ["whatsapp", "wechat", "phone"].includes(s.preferredContact);
-  const numberLabel = { whatsapp: "WhatsApp number", wechat: "WeChat ID", phone: "Phone number" }[s.preferredContact] ?? "Phone / WhatsApp";
+  const wechat = ["telegram", "wechat"].includes(s.preferredContact);
+  const needsNumber = ["whatsapp", "telegram", "wechat", "phone"].includes(s.preferredContact);
+  const numberLabel = { whatsapp: "WhatsApp number", telegram: "Telegram username", wechat: "WeChat ID", phone: "Phone number" }[s.preferredContact] ?? "Phone / WhatsApp";
   const detailsError = `Please enter your first name, a valid email${needsNumber ? ` and your ${numberLabel}` : ""}.`;
   const stepValid = [
     s.destinations.length > 0,
@@ -105,7 +105,8 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
         lastName: s.lastName,
         email: s.email,
         phone: wechat ? undefined : s.phone,
-        wechatId: wechat ? s.phone : undefined,
+        wechatId: s.preferredContact === "wechat" ? s.phone : undefined,
+        telegramId: s.preferredContact === "telegram" ? s.phone : undefined,
         preferredContact: s.preferredContact,
         destinations: names,
         startDate: s.startDate,
@@ -124,7 +125,7 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
     setBusy(false);
     if (!res.ok) return setErr(res.error);
     localStorage.removeItem(STORAGE);
-    trackEvent("generate_lead", { form: "tailor_made", currency: "USD", value: 0 });
+    if (res.accepted) trackEvent("generate_lead", { form: "tailor_made", currency: "USD", value: 0 });
     router.push(`/inquiry/thank-you?ref=${res.ref}&type=tailor_made&mode=${res.mode}`);
   }
 
@@ -237,6 +238,7 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
                   <option value="email">Email</option>
                   <option value="whatsapp">WhatsApp</option>
                   <option value="wechat">WeChat</option>
+                  <option value="telegram">Telegram</option>
                   <option value="phone">Phone call</option>
                   <option value="video">Video call</option>
                 </select>

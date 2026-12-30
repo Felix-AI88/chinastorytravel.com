@@ -7,6 +7,7 @@ const METHODS = [
   { value: "email", label: "Email", field: "Your email", type: "email", auto: "email" },
   { value: "whatsapp", label: "WhatsApp", field: "Your WhatsApp number", type: "tel", auto: "tel" },
   { value: "wechat", label: "WeChat", field: "Your WeChat ID", type: "text", auto: "off" },
+  { value: "telegram", label: "Telegram", field: "Your Telegram username", type: "text", auto: "off" },
 ];
 
 /** Sends the visitor's chat questions, with their contact details, to the team inbox. */
@@ -30,12 +31,13 @@ export function ChatMessageForm({ questions, onSent }: { questions: string[]; on
       email: method === "email" ? contact : undefined,
       phone: method === "whatsapp" ? contact : undefined,
       wechatId: method === "wechat" ? contact : undefined,
+      telegramId: method === "telegram" ? contact : undefined,
       chatMessages: questions.join(" | "),
       source: "chat",
     });
     setBusy(false);
     if (!res.ok) return setErr(res.error);
-    trackEvent("generate_lead", { form: "chat", currency: "USD", value: 0 });
+    if (res.accepted) trackEvent("generate_lead", { form: "chat", currency: "USD", value: 0 });
     onSent(
       res.mode === "form"
         ? `Thank you! Your message has reached our team. An advisor will reply within 24 hours. Your reference is ${res.ref}.`

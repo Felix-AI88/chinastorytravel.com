@@ -28,13 +28,15 @@ export function Header({ brand, email }: { brand: string; email: string }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const solid = !transparent || scrolled || open;
+  const routeCheckPage = /^\/visa-free-china-tours(?:\.html|\/)?$/.test(path);
+  const solid = routeCheckPage || !transparent || scrolled || open;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
-        solid ? "border-b border-line bg-paper/95 text-ink backdrop-blur" : "bg-transparent text-white",
+        "fixed inset-x-0 top-0 z-50",
+        !routeCheckPage && "transition-colors duration-200",
+        solid ? (routeCheckPage ? "border-b border-line bg-paper text-ink" : "border-b border-line bg-paper/95 text-ink backdrop-blur") : "bg-transparent text-white",
       )}
     >
       <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-[72px]">

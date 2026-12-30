@@ -22,6 +22,7 @@ export function Footer({ site, destinations }: { site: SiteConfig; destinations:
                 <a className="hover:text-white" href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener">WhatsApp ({w.label}): {w.display}</a>
               </li>
             ))}
+            <li><a href="https://t.me/Felix2008650" target="_blank" rel="noopener noreferrer">Telegram: @Felix2008650</a></li>
             {site.contact.phoneUS && <li>US: {site.contact.phoneUS}</li>}
             <li className="text-white/55">{site.contact.officeHours}</li>
           </ul>

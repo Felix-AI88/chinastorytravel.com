@@ -50,6 +50,7 @@ export function BookingForm({ tour, depositPercent }: Props) {
         preferredContact: fd.get("preferredContact"),
         phone: fd.get("phone"),
         wechatId: fd.get("wechatId"),
+        telegramId: fd.get("telegramId"),
         usState: fd.get("state"),
         specialRequests: fd.get("specialRequests"),
         acceptedTerms: fd.get("acceptTerms") === "on" ? "yes" : "no",
@@ -59,8 +60,8 @@ export function BookingForm({ tour, depositPercent }: Props) {
     );
     setBusy(false);
     if (!res.ok) return setErr(res.error);
-    trackEvent("begin_checkout", { currency: "USD", value: q.totalCents / 100, items: [{ item_id: tour.slug, item_name: tour.title }] });
-    trackEvent("generate_lead", { form: "booking", currency: "USD", value: q.totalCents / 100 });
+    if (res.accepted) trackEvent("begin_checkout", { currency: "USD", value: q.totalCents / 100, items: [{ item_id: tour.slug, item_name: tour.title }] });
+    if (res.accepted) trackEvent("generate_lead", { form: "booking", currency: "USD", value: q.totalCents / 100 });
     router.push(`/inquiry/thank-you?ref=${res.ref}&type=booking&mode=${res.mode}`);
   }
 

@@ -10,6 +10,7 @@ export function QuickQuoteForm({
   tour,
   tourTitle,
   destination,
+  initialAdults = 2,
   compact = false,
   source = "quote",
   type = "quote",
@@ -18,6 +19,7 @@ export function QuickQuoteForm({
   tour?: string;
   tourTitle?: string;
   destination?: string;
+  initialAdults?: number;
   compact?: boolean;
   source?: string;
   type?: "quote" | "tour_inquiry" | "landing_page";
@@ -44,6 +46,7 @@ export function QuickQuoteForm({
         preferredContact: fd.get("preferredContact"),
         phone: fd.get("phone"),
         wechatId: fd.get("wechatId"),
+        telegramId: fd.get("telegramId"),
         destination,
         startDate: fd.get("startDate"),
         tripLengthDays: fd.get("durationDays"),
@@ -57,7 +60,7 @@ export function QuickQuoteForm({
     );
     setBusy(false);
     if (!res.ok) return setErr(res.error);
-    trackEvent("generate_lead", { form: tour ? "tour_inquiry" : type, tour, value: 0, currency: "USD" });
+    if (res.accepted) trackEvent("generate_lead", { form: tour ? "tour_inquiry" : type, tour, value: 0, currency: "USD" });
     router.push(`/inquiry/thank-you?ref=${res.ref}&mode=${res.mode}`);
   }
 
@@ -72,7 +75,7 @@ export function QuickQuoteForm({
       <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}><ContactPreference /></div>
       <div className={`grid gap-4 ${compact ? "grid-cols-2" : "sm:grid-cols-4"}`}>
         <label className={compact ? "col-span-2" : "sm:col-span-2"}><span className="label">Approx. start date</span><input name="startDate" type="date" className="field" /></label>
-        <label><span className="label">Adults</span><input name="adults" type="number" min={1} max={40} defaultValue={2} className="field" /></label>
+        <label><span className="label">Adults</span><input name="adults" type="number" min={1} max={40} defaultValue={initialAdults} className="field" /></label>
         <label><span className="label">Children</span><input name="children" type="number" min={0} max={20} defaultValue={0} className="field" /></label>
       </div>
       {!compact && (

@@ -51,7 +51,7 @@ export function EmailDialog({ email }: { email: string }) {
     });
     setBusy(false);
     if (!res.ok) return setErr(res.error);
-    trackEvent("generate_lead", { form: "email_link", currency: "USD", value: 0 });
+    if (res.accepted) trackEvent("generate_lead", { form: "email_link", currency: "USD", value: 0 });
     setResult(res);
   }
 
