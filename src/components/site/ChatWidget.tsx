@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MessageCircle, X, Send, Mail } from "lucide-react";
 import { trackEvent } from "@/lib/track-client";
 import { matchFaq } from "@/lib/faq-match";
+import { ChatMessageForm } from "./ChatMessageForm";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -13,13 +14,17 @@ export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: { number: stri
     {
       role: "assistant",
       content:
-        "Hi! I can answer common questions about traveling in China and our tours. For a personal plan, email us or request a free quote — a travel advisor replies within 24 hours.",
+        "Hi! I can answer common questions about traveling in China and our tours. For anything else, type your question and leave your contact details. A travel advisor replies within 24 hours.",
     },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sentCount, setSentCount] = useState(0); // visitor messages already delivered to the team
   const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView({ block: "end" }), [msgs, open]);
+  // Braces matter: newer Chrome returns a Promise from scrollIntoView, and React crashes if an effect returns one.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end" });
+  }, [msgs, open]);
 
   async function send(text: string) {
     if (!text.trim() || busy) return;
@@ -34,12 +39,15 @@ export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: { number: stri
       {
         role: "assistant",
         content: hit
-          ? `${hit.a}\n\nAnything else? For a personal answer, email ${email}.`
-          : `Good question — a travel advisor can answer that personally. Email ${email} or request a free quote and we'll reply within 24 hours.`,
+          ? `${hit.a}\n\nWant a personal answer? Send your question to an advisor below.`
+          : "A travel advisor can answer that personally. Tell us where to reply below and we'll get back to you within 24 hours.",
       },
     ]);
     setBusy(false);
   }
+
+  const asked = msgs.filter((m) => m.role === "user").map((m) => m.content);
+  const unsent = asked.slice(sentCount);
 
   const quick = ["Do I need a visa?", "How does booking work?", "Are your tours private?", "Best time to visit?"];
 
@@ -60,7 +68,7 @@ export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: { number: stri
           <div className="flex items-center justify-between bg-pine px-4 py-3 text-white">
             <div>
               <p className="font-semibold">Travel help</p>
-              <p className="text-xs text-white/70">Instant answers to common questions · advisors reply within 24h</p>
+              <p className="text-xs text-white/70">Quick answers, or leave a message for our team</p>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close chat" className="p-1">
               <X size={20} />
@@ -73,6 +81,15 @@ export function ChatWidget({ whatsapp, email, faqs }: { whatsapp: { number: stri
               </div>
             ))}
             {busy && <div className="mr-8 rounded border border-line bg-white px-3 py-2 text-stone">Typing…</div>}
+            {!busy && unsent.length > 0 && (
+              <ChatMessageForm
+                questions={unsent}
+                onSent={(text) => {
+                  setSentCount(asked.length);
+                  setMsgs((m) => [...m, { role: "assistant", content: text }]);
+                }}
+              />
+            )}
             {msgs.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {quick.map((q) => (
