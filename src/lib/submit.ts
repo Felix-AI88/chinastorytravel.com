@@ -58,26 +58,34 @@ export async function sendInquiry(kind: string, fields: Record<string, unknown>,
 
   if (ENDPOINT) {
     try {
+      const web3 = new URL(ENDPOINT, location.href).hostname === "api.web3forms.com";
+      const payload = {
+        ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
+        subject,
+        from_name: siteConfig.brandName,
+        email: clean.email,
+        replyto: clean.email,
+        name,
+        message: text,
+        ...clean,
+        botcheck: "",
+        reference: ref,
+        utm: JSON.stringify(src),
+      };
+      const form = new FormData();
+      if (web3) {
+        for (const [key, value] of Object.entries(payload)) {
+          if (value != null) form.append(key, String(value));
+        }
+      }
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
-          subject,
-          from_name: siteConfig.brandName,
-          email: clean.email,
-          replyto: clean.email,
-          name,
-          message: text,
-          ...clean,
-          botcheck: "",
-          reference: ref,
-          utm: JSON.stringify(src),
-        }),
+        headers: web3 ? { Accept: "application/json" } : { "Content-Type": "application/json", Accept: "application/json" },
+        body: web3 ? form : JSON.stringify(payload),
       });
       if (res.ok) {
         const receipt = await res.json().catch(() => null);
-        const accepted = new URL(ENDPOINT, location.href).hostname === "api.web3forms.com"
+        const accepted = web3
           ? receipt?.success === true
           : receipt?.success !== false && receipt?.ok !== false;
         if (accepted) return { ok: true, ref, mode: "form", accepted: true };
