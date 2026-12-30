@@ -1,11 +1,19 @@
 "use client";
+import { PlainHeader } from "@/components/site/PageHero";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { defaultSiteConfig as site } from "@/config/site";
 
 export function ThankYouHeading() {
   const sp = useSearchParams();
-  return <>{sp.get("type") === "booking" ? "Booking request" : sp.get("type") === "consultation" ? "Advisor call requested" : "Request received"}</>;
+  const valid = /^CST-[A-Z0-9]{6}$/.test(sp.get("ref") ?? "");
+  if (sp.get("mode") === "email")
+    return <PlainHeader eyebrow="Submission not confirmed" title="Open your email app to finish sending" />;
+  if (!valid || sp.get("mode") !== "form")
+    return <PlainHeader title="We can’t confirm your request" />;
+  const type = sp.get("type");
+  return <PlainHeader eyebrow={type === "booking" ? "Booking request" : type === "consultation" ? "Advisor call requested" : "Request received"}
+    title="Thank you — we'll be in touch within 24 hours" />;
 }
 
 export function ThankYouBody() {
@@ -24,18 +32,18 @@ export function ThankYouBody() {
 
   return (
     <>
-      {safeRef && (
+      {(mode === "email" || (mode === "form" && safeRef)) && (
         <div className="border border-line bg-white p-6">
-          <p>Your reference number: <strong className="font-mono text-[20px] tracking-wider">{safeRef}</strong></p>
+          {safeRef && <p>Your reference number: <strong className="whitespace-nowrap font-mono text-[20px] tracking-wider">{safeRef}</strong></p>}
           {mode === "email" ? (
             <p className="mt-2 text-[15px] text-ink/80">
-              Your email app should have opened with your request addressed to <a className="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a> — <strong>please press Send</strong> so it reaches us.
-              If nothing opened, copy the text below and email it to us.
+              If you haven’t already sent your request, email it to <a className="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a> and <strong>press Send</strong>.
+              {saved?.ref === safeRef && saved ? " If no draft opened, copy the text below into a new email." : " Include your trip details and preferred contact information."}
             </p>
           ) : (
             <p className="mt-2 text-[15px] text-ink/80">Your request has been sent to our team. Please quote this number in any messages.</p>
           )}
-          {mode === "email" && saved && (
+          {mode === "email" && saved && saved.ref === safeRef && (
             <div className="mt-4">
               <textarea readOnly rows={8} value={`To: ${site.contact.email}\nSubject: ${saved.subject}\n\n${saved.text}`} className="field font-mono text-[12px]" />
               <div className="mt-2 flex flex-wrap gap-2">
@@ -54,6 +62,12 @@ export function ThankYouBody() {
             </div>
           )}
         </div>
+      )}
+      {mode === "form" && safeRef && (
+        <section className="mt-10">
+          <h2 className="text-[28px]">What happens next</h2>
+          <p>An advisor will review your request and reply using your preferred contact method. Nothing is booked or charged until you confirm in writing.</p>
+        </section>
       )}
     </>
   );
