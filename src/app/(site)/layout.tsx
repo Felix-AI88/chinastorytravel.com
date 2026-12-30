@@ -1,5 +1,6 @@
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { EmailDialog } from "@/components/site/EmailDialog";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Tracking } from "@/components/tracking/Tracking";
 import { AttributionTracker } from "@/components/tracking/AttributionTracker";
@@ -23,6 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main">{children}</main>
       <Footer site={site} destinations={destinations} />
       <ChatWidget whatsapp={site.contact.whatsapp.map((w) => ({ number: w.number, label: w.label }))} email={site.contact.email} faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+      <EmailDialog email={site.contact.email} />
       <CookieConsent metaPixelId={tracking.metaPixelId && /^\d{6,20}$/.test(tracking.metaPixelId) ? tracking.metaPixelId : null} />
       <AttributionTracker />
       <JsonLd data={organizationJsonLd(site)} />
