@@ -73,24 +73,28 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
   const toggle = (k: "destinations" | "interests", v: string) =>
     setS((x) => ({ ...x, [k]: x[k].includes(v) ? x[k].filter((i) => i !== v) : [...x[k], v] }));
 
+  const wechat = s.preferredContact === "wechat";
+  const needsNumber = ["whatsapp", "wechat", "phone"].includes(s.preferredContact);
+  const numberLabel = { whatsapp: "WhatsApp number", wechat: "WeChat ID", phone: "Phone number" }[s.preferredContact] ?? "Phone / WhatsApp";
+  const detailsError = `Please enter your first name, a valid email${needsNumber ? ` and your ${numberLabel}` : ""}.`;
   const stepValid = [
     s.destinations.length > 0,
     s.durationDays > 0 && s.durationDays <= 60,
     s.adults >= 1,
     !!s.budget,
     true,
-    !!s.firstName.trim() && /^\S+@\S+\.\S+$/.test(s.email),
+    !!s.firstName.trim() && /^\S+@\S+\.\S+$/.test(s.email) && (!needsNumber || !!s.phone.trim()),
   ];
 
   function next() {
     setErr(null);
-    if (!stepValid[step]) return setErr(step === 5 ? "Please enter your first name and a valid email." : "Please make a selection to continue.");
+    if (!stepValid[step]) return setErr(step === 5 ? detailsError : "Please make a selection to continue.");
     setStep((x) => Math.min(x + 1, STEPS.length - 1));
     window.scrollTo({ top: document.getElementById("planner")!.offsetTop - 90, behavior: "smooth" });
   }
 
   async function submit() {
-    if (!stepValid[5]) return setErr("Please enter your first name and a valid email.");
+    if (!stepValid[5]) return setErr(detailsError);
     setBusy(true);
     setErr(null);
     const names = s.destinations.map((d) => destinations.find((x) => x.slug === d)?.name ?? (d === "not-sure" ? "Not sure — recommend" : d));
@@ -100,7 +104,8 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
         firstName: s.firstName,
         lastName: s.lastName,
         email: s.email,
-        phone: s.phone,
+        phone: wechat ? undefined : s.phone,
+        wechatId: wechat ? s.phone : undefined,
         preferredContact: s.preferredContact,
         destinations: names,
         startDate: s.startDate,
@@ -226,16 +231,17 @@ export function TailorMadeForm({ destinations }: { destinations: { slug: string;
               <label><span className="label">First name *</span><input className="field" autoComplete="given-name" value={s.firstName} onChange={(e) => up("firstName", e.target.value)} maxLength={80} /></label>
               <label><span className="label">Last name</span><input className="field" autoComplete="family-name" value={s.lastName} onChange={(e) => up("lastName", e.target.value)} maxLength={80} /></label>
               <label><span className="label">Email *</span><input className="field" type="email" autoComplete="email" value={s.email} onChange={(e) => up("email", e.target.value)} maxLength={200} /></label>
-              <label><span className="label">Phone / WhatsApp</span><input className="field" type="tel" autoComplete="tel" placeholder="+1" value={s.phone} onChange={(e) => up("phone", e.target.value)} maxLength={40} /></label>
-              <label className="sm:col-span-2">
-                <span className="label">Preferred way to talk</span>
+              <label>
+                <span className="label">How should we reply?</span>
                 <select className="field" value={s.preferredContact} onChange={(e) => up("preferredContact", e.target.value)}>
                   <option value="email">Email</option>
                   <option value="whatsapp">WhatsApp</option>
+                  <option value="wechat">WeChat</option>
                   <option value="phone">Phone call</option>
                   <option value="video">Video call</option>
                 </select>
               </label>
+              <label><span className="label">{numberLabel}{needsNumber ? " *" : ""}</span><input className="field" type={wechat ? "text" : "tel"} autoComplete={wechat ? "off" : "tel"} placeholder={wechat ? undefined : "+1"} value={s.phone} onChange={(e) => up("phone", e.target.value)} maxLength={40} /></label>
               <label className="sm:col-span-2"><span className="label">Special requests</span><textarea className="field" rows={4} maxLength={4000} value={s.message} onChange={(e) => up("message", e.target.value)} placeholder="Celebrations, mobility needs, dietary requirements, must-sees…" /></label>
               <label className="flex items-start gap-2 text-[13px] text-stone sm:col-span-2"><input type="checkbox" checked={s.marketingOptIn} onChange={(e) => up("marketingOptIn", e.target.checked)} className="mt-0.5" /> Send me occasional China travel ideas and offers.</label>
             </div>

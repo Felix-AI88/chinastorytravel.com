@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Honeypot } from "./useFormGuard";
+import { ContactPreference } from "./ContactPreference";
 import { quoteTour, type PriceAddOn } from "@/lib/pricing";
 import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { usdCents } from "@/lib/format";
@@ -46,7 +47,9 @@ export function BookingForm({ tour, depositPercent }: Props) {
         firstName: fd.get("firstName"),
         lastName: fd.get("lastName"),
         email: fd.get("email"),
+        preferredContact: fd.get("preferredContact"),
         phone: fd.get("phone"),
+        wechatId: fd.get("wechatId"),
         usState: fd.get("state"),
         specialRequests: fd.get("specialRequests"),
         acceptedTerms: fd.get("acceptTerms") === "on" ? "yes" : "no",
@@ -101,8 +104,8 @@ export function BookingForm({ tour, depositPercent }: Props) {
             <label><span className="label">First name *</span><input name="firstName" required autoComplete="given-name" maxLength={80} className="field" /></label>
             <label><span className="label">Last name *</span><input name="lastName" required autoComplete="family-name" maxLength={80} className="field" /></label>
             <label><span className="label">Email *</span><input name="email" type="email" required autoComplete="email" maxLength={200} className="field" /></label>
-            <label><span className="label">Phone / WhatsApp *</span><input name="phone" type="tel" required autoComplete="tel" maxLength={40} className="field" placeholder="+1" /></label>
             <label><span className="label">US state</span><input name="state" autoComplete="address-level1" maxLength={80} className="field" /></label>
+            <ContactPreference phoneRequired />
           </div>
           <label className="block"><span className="label">Special requests</span><textarea name="specialRequests" rows={3} maxLength={4000} className="field" placeholder="Dietary needs, mobility, celebrations…" /></label>
           <p className="text-[13px] text-stone">We&apos;ll ask for passport details securely after your booking is confirmed — please don&apos;t include them here.</p>

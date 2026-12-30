@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/", 1),
     u("/china-tours", 0.9),
     u("/china-tours-from-usa", 0.8),
+    u("/visa-free-china-tours", 0.8),
     u("/tailor-made", 0.8),
     u("/destinations", 0.7),
     u("/travel-guide", 0.7),

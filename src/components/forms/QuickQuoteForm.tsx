@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Honeypot } from "./useFormGuard";
+import { ContactPreference } from "./ContactPreference";
 import { honeypotValue, sendInquiry } from "@/lib/submit";
 import { trackEvent } from "@/lib/track-client";
 
@@ -40,7 +41,9 @@ export function QuickQuoteForm({
         firstName: fd.get("firstName"),
         lastName: fd.get("lastName"),
         email: fd.get("email"),
+        preferredContact: fd.get("preferredContact"),
         phone: fd.get("phone"),
+        wechatId: fd.get("wechatId"),
         destination,
         startDate: fd.get("startDate"),
         tripLengthDays: fd.get("durationDays"),
@@ -66,7 +69,7 @@ export function QuickQuoteForm({
         <label><span className="label">Last name</span><input name="lastName" maxLength={80} autoComplete="family-name" className="field" /></label>
       </div>
       <label className="block"><span className="label">Email *</span><input name="email" type="email" required maxLength={200} autoComplete="email" className="field" /></label>
-      <label className="block"><span className="label">Phone / WhatsApp</span><input name="phone" type="tel" maxLength={40} autoComplete="tel" className="field" placeholder="+1" /></label>
+      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}><ContactPreference /></div>
       <div className={`grid gap-4 ${compact ? "grid-cols-2" : "sm:grid-cols-4"}`}>
         <label className={compact ? "col-span-2" : "sm:col-span-2"}><span className="label">Approx. start date</span><input name="startDate" type="date" className="field" /></label>
         <label><span className="label">Adults</span><input name="adults" type="number" min={1} max={40} defaultValue={2} className="field" /></label>

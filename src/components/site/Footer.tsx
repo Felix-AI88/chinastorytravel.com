@@ -31,6 +31,7 @@ export function Footer({ site, destinations }: { site: SiteConfig; destinations:
           links={[
             ["/china-tours", "All China tours"],
             ["/china-tours-from-usa", "China tours from the USA"],
+            ["/visa-free-china-tours", "Visa-free China tours"],
             ["/tailor-made", "Tailor-made tours"],
             ["/china-tours/style/family", "Family tours"],
             ["/china-tours/style/luxury-private", "Luxury private tours"],

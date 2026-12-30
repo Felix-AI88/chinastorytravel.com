@@ -14,7 +14,7 @@ const NAV = [
 ];
 
 // Pages that start with a full-bleed dark photo hero get a transparent header.
-const HERO = [/^\/$/, /^\/china-tours(\/.*)?$/, /^\/destinations(\/.*)?$/, /^\/china-tours-from-usa$/, /^\/lp\//, /^\/about$/, /^\/tailor-made$/, /^\/travel-guide(\/.*)?$/];
+const HERO = [/^\/$/, /^\/china-tours(\/.*)?$/, /^\/destinations(\/.*)?$/, /^\/china-tours-from-usa$/, /^\/lp\//, /^\/about$/, /^\/visa-free-china-tours$/, /^\/tailor-made$/, /^\/travel-guide(\/.*)?$/];
 
 export function Header({ brand, email }: { brand: string; email: string }) {
   const [open, setOpen] = useState(false);

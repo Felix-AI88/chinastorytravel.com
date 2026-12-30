@@ -140,7 +140,7 @@ Visa-free transit can work well if your trip continues to another destination â€
 - Arrival through a **designated port of entry**, and staying within the **permitted regions**.
 - Staying no longer than the **published maximum** stay.
 
-Because the eligible ports, regions and maximum stay are updated from time to time, **we check your exact route against the latest NIA announcement** before you book.
+Because the eligible ports, regions and maximum stay are updated from time to time, **we check your exact route against the latest NIA announcement** before you book. See the [private tours that fit the 10-day limit](/visa-free-china-tours).
 
 ## Passport validity
 

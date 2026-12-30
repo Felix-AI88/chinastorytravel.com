@@ -94,7 +94,7 @@ export default async function HomePage() {
             <h2 className="text-[24px] leading-tight">Flying on to another country? You may not need a visa.</h2>
             <p className="mt-2 text-[16px] text-ink/70">US passport holders can stay up to 10 days visa-free when they travel on to a third country or region. Ports, areas and ticket rules apply. Send us your route and we&apos;ll check it with you.</p>
           </div>
-          <Link href="/travel-guide/china-visa-requirements-for-us-citizens" className="btn-outline shrink-0">Read the visa guide</Link>
+          <Link href="/visa-free-china-tours" className="btn-outline shrink-0">See visa-free tours</Link>
         </div>
       </section>
 
