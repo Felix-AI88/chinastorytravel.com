@@ -118,7 +118,7 @@ export const defaultTrackingSettings: TrackingSettings = {
   googleAdsLeadLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? null,
   googleAdsBookingLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_BOOKING_LABEL ?? null,
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? null,
-  searchConsoleVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? null,
+  searchConsoleVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "Y2VS_yvWYrVRaHAnUvSGlUEL1dD3MovylO_VXTTv5x0",
 };
 
 export const CRM_STAGES = [
