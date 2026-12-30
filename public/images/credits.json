@@ -232,5 +232,68 @@
   "source": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_National_Forest_Park.jpg",
   "width": 1800,
   "height": 1350
+ },
+ "great-wall-travelers": {
+  "title": "Two People Standing on Great Wall of China",
+  "author": "Markus Winkler",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/two-people-standing-on-great-wall-of-china-5088763/",
+  "width": 1800,
+  "height": 1200
+ },
+ "beijing-hutong-lane": {
+  "title": "Traditional Hutong Alley in Beijing with Red Doors",
+  "author": "Bruna Santos",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/traditional-hutong-alley-in-beijing-with-red-doors-34939606/",
+  "width": 1800,
+  "height": 1200
+ },
+ "xian-city-wall-tower": {
+  "title": "Ancient Xi'an City Wall with Modern Skyline",
+  "author": "Daze Cat",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/ancient-xi-an-city-wall-with-modern-skyline-29403950/",
+  "width": 1800,
+  "height": 1200
+ },
+ "west-lake-sunset": {
+  "title": "Sunset at West Lake with Traditional Pavilion",
+  "author": "decheng Wang",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/sunset-at-west-lake-with-traditional-pavilion-31275707/",
+  "width": 1800,
+  "height": 1200
+ },
+ "fuxing-train-beijing": {
+  "title": "Modern High-Speed Train at Beijing South Station",
+  "author": "Jayden Han",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/modern-high-speed-train-at-beijing-south-station-40192439/",
+  "width": 1800,
+  "height": 1350
+ },
+ "dumpling-making": {
+  "title": "Person Preparing Dumplings",
+  "author": "Anna Tarazevich",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/person-preparing-dumplings-7251850/",
+  "width": 1800,
+  "height": 1200
+ },
+ "li-river-bamboo": {
+  "title": "Scenic View of Li River and Karst Mountains in Guilin",
+  "author": "Willian Justen de Vasconcellos",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/scenic-view-of-li-river-and-karst-mountains-in-guilin-36398286/",
+  "width": 1800,
+  "height": 1200
  }
 }

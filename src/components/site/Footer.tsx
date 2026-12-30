@@ -56,7 +56,7 @@ export function Footer({ site, destinations }: { site: SiteConfig; destinations:
               {site.company.legalName ?? "[Company legal name — to be confirmed]"}
               {site.company.offices.length > 0 && <> · Offices: {site.company.offices.join(", ")}</>}
             </p>
-            <p>China travel agency license: {site.company.chinaTravelAgencyLicense ?? "[License No. — to be displayed once confirmed]"}</p>
+            {site.company.chinaTravelAgencyLicense && <p>China travel agency license: {site.company.chinaTravelAgencyLicense}</p>}
           </div>
           <div className="flex flex-wrap items-start gap-x-5 gap-y-2 md:justify-end">
             <Link className="hover:text-white" href="/terms">Terms &amp; Conditions</Link>

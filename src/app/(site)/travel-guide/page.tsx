@@ -9,7 +9,7 @@ export const metadata = pageMeta({
   title: "China Travel Guide for Americans — Visas, Money, Trains & Tips",
   description: "Practical China travel advice for US travelers: visa requirements, Alipay and WeChat Pay, eSIMs, high-speed trains, costs, safety and itineraries.",
   path: "/travel-guide",
-  image: "/images/xian-city-wall.jpg",
+  image: "/images/xian-city-wall-tower.jpg",
 });
 
 export default async function GuideIndex() {
@@ -17,7 +17,7 @@ export default async function GuideIndex() {
   const cats = [...new Set(list.map((a) => a.category))];
   return (
     <>
-      <PageHero image="/images/xian-city-wall.jpg" alt="Xi'an city wall" eyebrow="Travel guide" title="China travel guide" size="sm" breadcrumbs={<Breadcrumbs light items={[{ name: "Travel Guide", href: "/travel-guide" }]} />}>
+      <PageHero image="/images/xian-city-wall-tower.jpg" alt="Xi'an city wall" eyebrow="Travel guide" title="China travel guide" size="sm" breadcrumbs={<Breadcrumbs light items={[{ name: "Travel Guide", href: "/travel-guide" }]} />}>
         <p className="mt-4 max-w-2xl text-[18px] text-white/90">Clear, up-to-date answers for planning a trip to China from the United States.</p>
       </PageHero>
       <div className="container-x py-16">

@@ -272,7 +272,7 @@ Young travelers and photographers love its "cyberpunk" nightscapes; food lovers 
     slug: "hangzhou",
     name: "Hangzhou",
     region: "East China",
-    heroImage: "/images/hangzhou-west-lake.jpg",
+    heroImage: "/images/west-lake-sunset.jpg",
     heroAlt: "West Lake with the Hangzhou skyline",
     summary: "West Lake, tea plantations and temples, one hour from Shanghai by bullet train.",
     body: `Marco Polo is said to have called Hangzhou the finest city in the world. Its centerpiece, **West Lake**, is a UNESCO World Heritage Site ringed by gardens, causeways and pagodas, while the hills behind it grow China's most famous green tea, **Longjing (Dragon Well)**.
@@ -323,7 +323,7 @@ export const themeSeeds = [
   { slug: "family", name: "Family Tours", description: "Kid-friendly pacing, pandas, hands-on activities and family rooms.", image: "/images/chengdu-panda.jpg", sort: 2 },
   { slug: "luxury-private", name: "Luxury Private Tours", description: "5-star hotels, senior guides and exclusive experiences.", image: "/images/west-lake-boat.jpg", sort: 3 },
   { slug: "cultural-historical", name: "Cultural & Historical Tours", description: "Imperial capitals, ancient wonders and living traditions.", image: "/images/beijing-temple-of-heaven.jpg", sort: 4 },
-  { slug: "food", name: "Food Tours", description: "Peking duck, Sichuan spice, dumplings and street food with local experts.", image: "/images/food-peking-duck.jpg", sort: 5 },
+  { slug: "food", name: "Food Tours", description: "Peking duck, Sichuan spice, dumplings and street food with local experts.", image: "/images/dumpling-making.jpg", sort: 5 },
   { slug: "nature-adventure", name: "Nature & Adventure", description: "Karst rivers, sandstone pillars, rice terraces and mountain trails.", image: "/images/zhangjiajie-pillars.jpg", sort: 6 },
   { slug: "modern-china", name: "Modern China & Technology", description: "Futuristic skylines, bullet trains and the cities shaping China today.", image: "/images/chongqing-hongyadong.jpg", sort: 7 },
   { slug: "photography", name: "Photography Tours", description: "Golden-hour timing and the best viewpoints, planned with photographers.", image: "/images/longji-terraces.jpg", sort: 8 },

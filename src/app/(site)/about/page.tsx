@@ -8,7 +8,7 @@ export const metadata = pageMeta({
   title: "About Us — Local China Travel Experts",
   description: "We are a China-based travel company designing private, tailor-made China tours for American travelers, with our own team on the ground.",
   path: "/about",
-  image: "/images/beijing-hutong.jpg",
+  image: "/images/beijing-hutong-lane.jpg",
 });
 
 export default async function AboutPage() {
@@ -16,7 +16,7 @@ export default async function AboutPage() {
   const c = site.company;
   return (
     <>
-      <PageHero image="/images/beijing-hutong.jpg" alt="A Beijing hutong lane" eyebrow="About us" title="Local China travel experts" size="sm" breadcrumbs={<Breadcrumbs light items={[{ name: "About", href: "/about" }]} />} />
+      <PageHero image="/images/beijing-hutong-lane.jpg" alt="A Beijing hutong lane" eyebrow="About us" title="Local China travel experts" size="sm" breadcrumbs={<Breadcrumbs light items={[{ name: "About", href: "/about" }]} />} />
       <div className="container-x grid gap-14 py-16 lg:grid-cols-[1fr_360px]">
         <div className="prose-cst max-w-3xl">
           <p className="!text-[21px] leading-relaxed">
@@ -40,15 +40,13 @@ export default async function AboutPage() {
               <p>{c.offices.join(" · ")}</p>
             </>
           )}
-          <h2>Our team</h2>
-          <p className="text-stone">[PLACEHOLDER — add real team members with photos, roles and years of experience before launch. Do not publish anyone without their consent.]</p>
         </div>
         <aside>
           <div className="border border-line bg-white p-6 text-[15px]" id="licenses">
             <h2 className="font-sans text-[16px] font-semibold uppercase tracking-wider">Company &amp; licenses</h2>
             <dl className="mt-4 space-y-3">
               <div><dt className="text-[13px] text-stone">Legal entity</dt><dd>{c.legalName ?? "[To be confirmed]"}</dd></div>
-              <div><dt className="text-[13px] text-stone">China travel agency business license (旅行社业务经营许可证)</dt><dd>{c.chinaTravelAgencyLicense ?? "[License number to be displayed once confirmed]"}</dd></div>
+              {c.chinaTravelAgencyLicense && <div><dt className="text-[13px] text-stone">China travel agency business license (旅行社业务经营许可证)</dt><dd>{c.chinaTravelAgencyLicense}</dd></div>}
               {c.registeredAddress && <div><dt className="text-[13px] text-stone">Registered address</dt><dd>{c.registeredAddress}</dd></div>}
             </dl>
           </div>

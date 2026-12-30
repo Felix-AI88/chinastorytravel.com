@@ -68,7 +68,7 @@ export const tourSeeds: TourSeed[] = [
       { src: "/images/hero-great-wall.jpg", alt: "The Great Wall winding over green hills" },
       { src: "/images/beijing-forbidden-city.jpg", alt: "Aerial view of the Forbidden City roofs" },
       { src: "/images/beijing-temple-of-heaven.jpg", alt: "Hall of Prayer for Good Harvests at the Temple of Heaven" },
-      { src: "/images/beijing-hutong.jpg", alt: "A quiet Beijing hutong lane" },
+      { src: "/images/beijing-hutong-lane.jpg", alt: "A quiet Beijing hutong lane" },
       { src: "/images/food-peking-duck.jpg", alt: "A chef carving Peking duck" },
     ],
     highlights: [
@@ -143,8 +143,8 @@ export const tourSeeds: TourSeed[] = [
     gallery: [
       { src: "/images/beijing-forbidden-city.jpg", alt: "Forbidden City from above" },
       { src: "/images/hero-great-wall.jpg", alt: "The Great Wall at Mutianyu" },
-      { src: "/images/rail-high-speed.jpg", alt: "A Fuxing high-speed train" },
-      { src: "/images/xian-city-wall.jpg", alt: "Xi'an's Ming dynasty city wall" },
+      { src: "/images/fuxing-train-beijing.jpg", alt: "A Fuxing high-speed train" },
+      { src: "/images/xian-city-wall-tower.jpg", alt: "Xi'an's Ming dynasty city wall" },
     ],
     highlights: [
       "Forbidden City, Temple of Heaven and the Mutianyu Great Wall",
@@ -182,7 +182,7 @@ export const tourSeeds: TourSeed[] = [
   {
     slug: "classic-china-golden-triangle",
     title: "Classic China Golden Triangle",
-    subtitle: "Beijing, Xi'an and Shanghai — the essential first trip",
+    subtitle: "Walk the Great Wall, meet the Terracotta Army, and finish on Shanghai's riverfront.",
     summary:
       "Eight days through China's most-visited trio: imperial Beijing, the Terracotta Army in Xi'an and futuristic Shanghai, with a day trip to the water town of Zhujiajiao. The itinerary most first-time American travelers ask us for.",
     durationDays: 8,
@@ -200,7 +200,7 @@ export const tourSeeds: TourSeed[] = [
       { src: "/images/hero-great-wall.jpg", alt: "The Great Wall" },
       { src: "/images/xian-terracotta.jpg", alt: "Terracotta Warriors" },
       { src: "/images/beijing-temple-of-heaven.jpg", alt: "Temple of Heaven" },
-      { src: "/images/rail-high-speed.jpg", alt: "High-speed train" },
+      { src: "/images/fuxing-train-beijing.jpg", alt: "High-speed train" },
       { src: "/images/shanghai-bund.jpg", alt: "Shanghai skyline" },
     ],
     highlights: [
@@ -292,7 +292,7 @@ export const tourSeeds: TourSeed[] = [
   {
     slug: "giant-pandas-sichuan-culture",
     title: "Giant Pandas & Sichuan Culture",
-    subtitle: "Pandas at dawn, a Sichuan cooking class and the Leshan Giant Buddha",
+    subtitle: "See the pandas early, learn to cook Sichuan food, and stand at the feet of a giant Buddha.",
     summary:
       "Four days in Chengdu built around the city's two great loves: giant pandas and food. Arrive at the panda base when the pandas are most active, learn to cook mapo tofu, and see the 71-meter Leshan Giant Buddha.",
     durationDays: 4,
@@ -310,6 +310,7 @@ export const tourSeeds: TourSeed[] = [
       { src: "/images/chengdu-panda.jpg", alt: "Giant panda" },
       { src: "/images/leshan-buddha.jpg", alt: "Leshan Giant Buddha carved into the cliff" },
       { src: "/images/food-hotpot.jpg", alt: "Spicy hot pot" },
+      { src: "/images/dumpling-making.jpg", alt: "Hands shaping dumplings on a floured board" },
     ],
     highlights: [
       "Early entry to the Chengdu Research Base of Giant Panda Breeding",
@@ -411,6 +412,7 @@ export const tourSeeds: TourSeed[] = [
     heroAlt: "Karst peaks reflected in the Li River between Guilin and Yangshuo",
     gallery: [
       { src: "/images/guilin-li-river.jpg", alt: "Li River" },
+      { src: "/images/li-river-bamboo.jpg", alt: "Bamboo and karst peaks along the Li River" },
       { src: "/images/yangshuo-countryside.jpg", alt: "Yangshuo panorama" },
       { src: "/images/longji-terraces.jpg", alt: "Longji rice terraces" },
     ],
@@ -465,7 +467,7 @@ export const tourSeeds: TourSeed[] = [
       { src: "/images/xian-terracotta.jpg", alt: "Terracotta Army" },
       { src: "/images/chengdu-panda.jpg", alt: "Giant panda" },
       { src: "/images/guilin-li-river.jpg", alt: "Li River" },
-      { src: "/images/hangzhou-west-lake.jpg", alt: "West Lake" },
+      { src: "/images/west-lake-sunset.jpg", alt: "West Lake" },
       { src: "/images/shanghai-bund.jpg", alt: "Shanghai skyline" },
     ],
     highlights: [

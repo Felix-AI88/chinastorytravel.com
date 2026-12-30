@@ -21,7 +21,7 @@ export async function generateMetadata() {
     description:
       "Private, authentic and unforgettable China journeys designed by local travel experts. Tailor-made China tours for American travelers with English-speaking guides, USD pricing and no forced shopping.",
     path: "/",
-    image: "/images/hero-great-wall.jpg",
+    image: "/images/great-wall-travelers.jpg",
   });
 }
 
@@ -40,7 +40,7 @@ const STEPS = [
   { n: "01", t: "Tell us your plans", d: "Choose a tour or share your ideas in our 2-minute trip planner." },
   { n: "02", t: "Get your itinerary & quote", d: "A local advisor replies within 24 hours with a personalized plan and price in USD." },
   { n: "03", t: "Refine it together", d: "Adjust hotels, pace and experiences by email, WhatsApp or a video call." },
-  { n: "04", t: "Confirm with a deposit", d: "Approve your final plan in writing, then pay a deposit. The balance is due before departure." },
+  { n: "04", t: "Confirm with a deposit", d: "Approve your plan and price in writing, then pay a 30% deposit. Once confirmed, your trip can't be cancelled or refunded, so take the time you need first." },
   { n: "05", t: "Travel with local support", d: "Your guide meets you on arrival and our team is on call 24/7." },
 ];
 
@@ -61,34 +61,18 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 2–4. Hero, marketing copy, search */}
+      {/* 2–3. Hero, marketing copy */}
       <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-pine-dark text-white">
-        <Image src="/images/hero-great-wall.jpg" alt="The Great Wall of China winding over green mountains" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/images/great-wall-travelers.jpg" alt="Two travelers looking out from the Great Wall of China" fill priority sizes="100vw" className="object-cover object-[24%_50%] md:object-center" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,20,16,.85),rgba(10,20,16,.2)_60%,rgba(10,20,16,.4))]" aria-hidden />
         <div className="container-x relative pt-32 pb-10 md:pb-14">
-          <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-white/85">Premium China travel, designed by local experts</p>
-          <h1 className="max-w-4xl text-[46px] leading-[1.02] sm:text-[64px] lg:text-[84px]">Discover China. Travel Your Way.</h1>
+          <h1 className="max-w-4xl text-[46px] leading-[1.02] sm:text-[64px] lg:text-[72px]">See China with people who live here.</h1>
           <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-white/90 md:text-[20px]">
-            Private, authentic, and unforgettable China journeys designed by local travel experts.
+            Private trips for American travelers. Your own guide, your own pace, and no shopping stops.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/china-tours" className="btn-light">Explore China Tours</Link>
-            <Link href="/tailor-made" className="btn-ghost-light">Plan My Trip</Link>
-            <Link href="/get-a-quote" className="btn-gold">Get a Free Quote</Link>
-          </div>
-          {site.contact.whatsapp.length > 0 && (
-            <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-white/90">
-              <MessageCircle size={18} className="text-gold" aria-hidden />
-              <span>WhatsApp us:</span>
-              {site.contact.whatsapp.map((w) => (
-                <a key={w.number} href={whatsappLink(w.number, "Hi! I'm planning a trip to China.") ?? undefined} target="_blank" rel="noopener" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  {w.display} <span className="text-white/60">({w.label})</span>
-                </a>
-              ))}
-            </p>
-          )}
-          <div className="mt-10">
-            <TourSearchBar destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
+            <Link href="/tailor-made" className="btn-gold">Plan my trip (free)</Link>
+            <Link href="/china-tours" className="btn-ghost-light">See sample trips</Link>
           </div>
         </div>
       </section>
@@ -103,7 +87,18 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      {/* 5. Popular tours */}
+      {/* Visa-free transit note (rules: https://en.nia.gov.cn/n147418/n147463/c183412/content.html) */}
+      <section className="border-b border-line bg-white">
+        <div className="container-x flex flex-col justify-between gap-5 py-8 md:flex-row md:items-center">
+          <div className="max-w-3xl">
+            <h2 className="text-[24px] leading-tight">Flying on to another country? You may not need a visa.</h2>
+            <p className="mt-2 text-[16px] text-ink/70">US passport holders can stay up to 10 days visa-free when they travel on to a third country or region. Ports, areas and ticket rules apply. Send us your route and we&apos;ll check it with you.</p>
+          </div>
+          <Link href="/travel-guide/china-visa-requirements-for-us-citizens" className="btn-outline shrink-0">Read the visa guide</Link>
+        </div>
+      </section>
+
+      {/* 4–5. Tour search, popular tours */}
       <section className="container-x py-20 md:py-28">
         <SectionHeader
           eyebrow="Popular China tours"
@@ -111,6 +106,9 @@ export default async function HomePage() {
           intro="Every tour is private and can be adjusted. Start with an idea, and we'll shape it around you."
           action={<Link href="/china-tours" className="btn-outline">View all tours</Link>}
         />
+        <div className="mb-12">
+          <TourSearchBar destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
+        </div>
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((t, i) => <TourCard key={t.id} tour={t} priority={i < 3} />)}
         </div>
